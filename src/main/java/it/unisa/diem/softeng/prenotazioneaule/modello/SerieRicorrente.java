@@ -49,15 +49,18 @@ public LocalDate getDataFine() {
  * fino alla data di termine, con intervalli di una settimana.
  * @return la lista delle date della serie ricorrente
  */    
-public List<LocalDate> getDate() {
+public List<LocalDate> dateSettimanali(LocalDate primoGiorno) {
+    primoGiorno = Controlli.richiediPresente(primoGiorno, "primoGiorno");
+
     List<LocalDate> date = new ArrayList<>();
 
-    LocalDate d = primaData;
+    LocalDate d = primoGiorno;
 
     while (!d.isAfter(dataFine)) {
         date.add(d);
         d = d.plusWeeks(1);
     }
+    
     return date;
 }
                                                      }

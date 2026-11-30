@@ -46,31 +46,53 @@ public void testDataFineNull() {
     assertThrows(IllegalArgumentException.class, () -> {new SerieRicorrente(primaData, null);});
 }
 @Test
-public void testGetDateTreDate() {
+public void testDateSettimanaliDaPrimaData() {
     LocalDate primaData = LocalDate.of(2026, 11, 30);
     LocalDate dataFine = LocalDate.of(2026, 12, 14);
-
     SerieRicorrente serie = new SerieRicorrente(primaData, dataFine);
-
-    List<LocalDate> date = serie.getDate();
-
+    List<LocalDate> date = serie.dateSettimanali(primaData);
     assertEquals(3, date.size());
     assertEquals(LocalDate.of(2026, 11, 30), date.get(0));
     assertEquals(LocalDate.of(2026, 12, 7), date.get(1));
     assertEquals(LocalDate.of(2026, 12, 14), date.get(2));
 }
+
 @Test
-public void testGetDateDataFineMetaSettimana() {
+public void testDateSettimanaliDalDueDicembre() {
     LocalDate primaData = LocalDate.of(2026, 11, 30);
-    LocalDate dataFine = LocalDate.of(2026, 12, 10);
+    LocalDate dataFine = LocalDate.of(2026, 12, 14);
 
     SerieRicorrente serie = new SerieRicorrente(primaData, dataFine);
 
-    List<LocalDate> date = serie.getDate();
+    List<LocalDate> date = serie.dateSettimanali(LocalDate.of(2026, 12, 2));
 
     assertEquals(2, date.size());
-    assertEquals(LocalDate.of(2026, 11, 30), date.get(0));
-    assertEquals(LocalDate.of(2026, 12, 7), date.get(1));
+    assertEquals(LocalDate.of(2026, 12, 2), date.get(0));
+    assertEquals(LocalDate.of(2026, 12, 9), date.get(1));
 }
+
+@Test
+public void testDateSettimanaliDopoDataFine() {
+    LocalDate primaData = LocalDate.of(2026, 11, 30);
+    LocalDate dataFine = LocalDate.of(2026, 12, 14);
+
+    SerieRicorrente serie = new SerieRicorrente(primaData, dataFine);
+
+    List<LocalDate> date = serie.dateSettimanali(LocalDate.of(2026, 12, 15));
+
+    assertTrue(date.isEmpty());
+}
+
+@Test
+public void testDateSettimanaliNull() {
+    LocalDate primaData = LocalDate.of(2026, 11, 30);
+    LocalDate dataFine = LocalDate.of(2026, 12, 14);
+
+    SerieRicorrente serie = new SerieRicorrente(primaData, dataFine);
+
+    assertThrows(IllegalArgumentException.class,
+    () -> serie.dateSettimanali(null));
+}
+
     
 }
