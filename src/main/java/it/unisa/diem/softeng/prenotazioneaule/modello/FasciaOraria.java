@@ -8,7 +8,7 @@ import java.util.Objects;
 
 /**
  * @brief Intervallo orario prenotabile in una data specifica (ED3.4, ED3.5).
- * @author Gruppo 6
+ * @author anton
  */
 public final class FasciaOraria implements Serializable {
 
