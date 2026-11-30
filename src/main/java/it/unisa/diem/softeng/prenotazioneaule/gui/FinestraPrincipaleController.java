@@ -5,7 +5,7 @@
  */
 package it.unisa.diem.softeng.prenotazioneaule.gui;
 
-import java.awt.Label;
+import javafx.scene.control.Label;
 import java.net.URL;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
