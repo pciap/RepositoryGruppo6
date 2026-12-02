@@ -5,13 +5,16 @@
  */
 package it.unisa.diem.softeng.prenotazioneaule.gui;
 
+import java.io.IOException;
 import javafx.scene.control.Label;
 import java.net.URL;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
 import javafx.scene.layout.BorderPane;
 
 /**
@@ -29,12 +32,12 @@ public class FinestraPrincipaleController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        mostraMenu();
     }  
     
     @FXML private void tornaAlMenu(){
     
-        System.out.println("Menu");
+        mostraMenu();
     }
     
     @FXML
@@ -42,4 +45,15 @@ public class FinestraPrincipaleController implements Initializable {
     String ora = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm"));
     ultimoSalvataggio.setText("Salvato alle " + ora);
     }
+    
+    
+    public void mostraMenu() {
+    try {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("Menu.fxml"));
+        Parent menu = loader.load();
+        radice.setCenter(menu);
+    } catch (IOException e) {
+        throw new IllegalStateException("Impossibile caricare Menu.fxml", e);
+    }
+}
 }
