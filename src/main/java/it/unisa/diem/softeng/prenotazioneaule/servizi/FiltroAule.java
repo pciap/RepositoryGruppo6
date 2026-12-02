@@ -1,24 +1,27 @@
 package it.unisa.diem.softeng.prenotazioneaule.servizi;
 
-/** @brief Criteri opzionali per filtrare le aule (FI3.2). */
+import it.unisa.diem.softeng.prenotazioneaule.modello.Aula;
+
+/** @brief Criteri di ricerca delle aule, combinabili (FI1.5, FI3.2). */
 public class FiltroAule {
 
-    private Integer capienzaMin;
-    private Boolean proiettore;
+    /** @brief Filtro vuoto: accetta tutte le aule. */
+    public static final FiltroAule NESSUNO = new FiltroAule(null, null, null, 0);
 
-    public Integer getCapienzaMin() {
-        return capienzaMin;
+    private final String testo;
+    private final String edificio;
+    private final Integer piano;
+    private final int capienzaMinima;
+
+    public FiltroAule(String testo, String edificio, Integer piano, int capienzaMinima) {
+        this.testo = testo;
+        this.edificio = edificio;
+        this.piano = piano;
+        this.capienzaMinima = capienzaMinima;
     }
 
-    public void setCapienzaMin(Integer capienzaMin) {
-        this.capienzaMin = capienzaMin;
-    }
-
-    public Boolean getProiettore() {
-        return proiettore;
-    }
-
-    public void setProiettore(Boolean proiettore) {
-        this.proiettore = proiettore;
+    /** @brief true se l'aula soddisfa tutti i criteri non vuoti. */
+    public boolean accetta(Aula aula) {
+        throw new UnsupportedOperationException("Da implementare");
     }
 }
