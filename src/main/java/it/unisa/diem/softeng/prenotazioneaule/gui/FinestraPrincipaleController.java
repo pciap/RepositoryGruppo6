@@ -16,6 +16,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.layout.BorderPane;
+import javafx.stage.WindowEvent;
 
 /**
  * FXML Controller class
@@ -54,6 +55,21 @@ public class FinestraPrincipaleController implements Initializable {
         radice.setCenter(menu);
     } catch (IOException e) {
         throw new IllegalStateException("Impossibile caricare Menu.fxml", e);
+        }
     }
+    
+    /** @brief Mette una vista al centro della finestra, sotto la barra superiore. */
+public void mostra(Parent vista) {
+    throw new UnsupportedOperationException("Da implementare");
+}
+
+/** @brief Avvia il salvataggio automatico periodico dell'archivio. */
+public void avviaSalvataggioAutomatico() {
+    throw new UnsupportedOperationException("Da implementare");
+}
+
+/** @brief Alla chiusura chiede se salvare; con Annulla la finestra resta aperta (evento.consume()). */
+public void confermaChiusura(WindowEvent evento) {
+    throw new UnsupportedOperationException("Da implementare");
 }
 }
