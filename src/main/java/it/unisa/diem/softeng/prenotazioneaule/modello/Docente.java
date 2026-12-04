@@ -9,7 +9,7 @@ import java.io.Serializable;
 import java.util.Comparator;
 
 /**
- * @brief Rappresenta un docente del dipartimento universitario (ED2).
+ * @brief Rappresenta un docente del dipartimento(ED2).
  * @author anton
  */
 public class Docente  implements Serializable{
@@ -29,8 +29,8 @@ public class Docente  implements Serializable{
     /**
      * @brief Crea un docente.
      * @param email e-mail istituzionale @unisa.it
-     * @param nome nome del docente, non vuoto
-     * @param cognome cognome del docente, non vuoto
+     * @param nome del docente, non vuoto
+     * @param cognome del docente, non vuoto
      * @throws IllegalArgumentException se un dato non è valido
      * @post il docente ha i dati indicati (l'e-mail è salvata ripulita e in minuscolo)
      */

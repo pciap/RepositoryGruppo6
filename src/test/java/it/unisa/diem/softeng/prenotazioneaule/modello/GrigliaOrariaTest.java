@@ -15,8 +15,8 @@ import static org.junit.jupiter.api.Assertions.*;
  * @brief Suite di unit test per la classe {@link GrigliaOraria}.
  *
  * Verifica il riconoscimento dei giorni lavorativi (lunedì-venerdì),
- * il controllo di appartenenza degli orari alla griglia 8:30-18:30
- * e la generazione delle 10 fasce orarie giornaliere.
+ *      il controllo di appartenenza degli orari alla griglia 8:30-18:30
+ *      e la generazione delle 10 fasce orarie giornaliere.
  *
  * @author anton
  */
