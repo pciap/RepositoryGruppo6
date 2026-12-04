@@ -8,14 +8,15 @@ package it.unisa.diem.softeng.prenotazioneaule.gui;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.function.BiConsumer;
+import javafx.scene.layout.GridPane;
 
 /**
  *
  * @author paolo
- * brief Griglia lunedì-venerdì × fasce 8:30-18:30, usata da Occupazione
+ * @brief Griglia lunedì-venerdì × fasce 8:30-18:30, usata da Occupazione
  *         e da Nuova prenotazione (IU2.3, IU2.4).
  */
-public class GrigliaSettimanale {
+public class GrigliaSettimanale extends GridPane {
     
      private LocalDate lunedi;
 
