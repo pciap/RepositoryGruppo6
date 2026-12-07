@@ -20,8 +20,26 @@ public class FiltroAule {
         this.capienzaMinima = capienzaMinima;
     }
 
-    /** @brief true se l'aula soddisfa tutti i criteri non vuoti. */
+    /**
+     * @brief true se l'aula soddisfa tutti i criteri non vuoti.
+     * @param aula l'aula da verificare
+     * @return true se l'aula rispetta tutti i criteri impostati, false altrimenti
+     */
     public boolean accetta(Aula aula) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (testo != null && !testo.trim().isEmpty()) {
+            String t = testo.trim().toLowerCase();
+            if (!aula.getNome().toLowerCase().contains(t)
+                    && !aula.getCodice().toLowerCase().contains(t)) {
+                return false;
+            }
+        }
+        if (edificio != null && !edificio.trim().isEmpty()
+                && !aula.getEdificio().equalsIgnoreCase(edificio.trim())) {
+            return false;
+        }
+        if (piano != null && aula.getPiano() != piano) {
+            return false;
+        }
+        return aula.getCapienza() >= capienzaMinima;
     }
 }
