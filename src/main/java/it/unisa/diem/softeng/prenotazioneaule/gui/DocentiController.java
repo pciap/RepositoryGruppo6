@@ -18,10 +18,12 @@ import javafx.fxml.FXML;
 public class DocentiController implements Aggiornabile {
 
     private final GestoreDocenti gestoreDocenti;
+    private final FinestraPrincipaleController finestra;
     private final ObservableList<Docente> docenti = FXCollections.observableArrayList();
 
-    public DocentiController(GestoreDocenti gestoreDocenti) {
+    public DocentiController(GestoreDocenti gestoreDocenti, FinestraPrincipaleController finestra) {
         this.gestoreDocenti = gestoreDocenti;
+        this.finestra = finestra;
     }
 
     /** @brief Ricarica l'elenco dei docenti, per cognome e nome (FI2.4). */

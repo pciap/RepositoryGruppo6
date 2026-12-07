@@ -8,6 +8,7 @@ package it.unisa.diem.softeng.prenotazioneaule.gui;
 import it.unisa.diem.softeng.prenotazioneaule.modello.Aula;
 import it.unisa.diem.softeng.prenotazioneaule.modello.FasciaOraria;
 import it.unisa.diem.softeng.prenotazioneaule.modello.Prenotazione;
+import it.unisa.diem.softeng.prenotazioneaule.servizi.GestoreAule;
 import it.unisa.diem.softeng.prenotazioneaule.servizi.GestoreDocenti;
 import it.unisa.diem.softeng.prenotazioneaule.servizi.GestorePrenotazioni;
 import java.time.LocalDate;
@@ -22,11 +23,14 @@ public class ModuloPrenotazioneController {
 
     private final GestorePrenotazioni gestorePrenotazioni;
     private final GestoreDocenti gestoreDocenti;
+    private final GestoreAule gestoreAule;
     private Prenotazione daModificare;   // null = nuova prenotazione
 
-    public ModuloPrenotazioneController(GestorePrenotazioni gestorePrenotazioni, GestoreDocenti gestoreDocenti) {
+    public ModuloPrenotazioneController(GestorePrenotazioni gestorePrenotazioni, GestoreDocenti gestoreDocenti,
+            GestoreAule gestoreAule) {
         this.gestorePrenotazioni = gestorePrenotazioni;
         this.gestoreDocenti = gestoreDocenti;
+        this.gestoreAule = gestoreAule;
     }
 
     /** @brief Nuova prenotazione: un'aula per ogni fascia; dataFine null = singola (UC10). */

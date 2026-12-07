@@ -19,10 +19,12 @@ import javafx.fxml.FXML;
 public class AuleController implements Aggiornabile {
 
     private final GestoreAule gestoreAule;
+    private final FinestraPrincipaleController finestra;
     private final ObservableList<Aula> aule = FXCollections.observableArrayList();
 
-    public AuleController(GestoreAule gestoreAule) {
+    public AuleController(GestoreAule gestoreAule, FinestraPrincipaleController finestra) {
         this.gestoreAule = gestoreAule;
+        this.finestra = finestra;
     }
 
     /** @brief Ricarica l'elenco delle aule, ordinato per codice (FI1.4). */

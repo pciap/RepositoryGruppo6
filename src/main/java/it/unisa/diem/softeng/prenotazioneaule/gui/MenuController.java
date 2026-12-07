@@ -17,6 +17,12 @@ import javafx.fxml.Initializable;
  */
 public class MenuController implements Initializable {
 
+    private final FinestraPrincipaleController finestra;
+
+    public MenuController(FinestraPrincipaleController finestra) {
+        this.finestra = finestra;
+    }
+
     /**
      * Initializes the controller class.
      */

@@ -7,6 +7,8 @@ package it.unisa.diem.softeng.prenotazioneaule.gui;
 
 import it.unisa.diem.softeng.prenotazioneaule.modello.Aula;
 import it.unisa.diem.softeng.prenotazioneaule.modello.Docente;
+import it.unisa.diem.softeng.prenotazioneaule.servizi.GestoreAule;
+import it.unisa.diem.softeng.prenotazioneaule.servizi.GestoreDocenti;
 import it.unisa.diem.softeng.prenotazioneaule.servizi.GestorePrenotazioni;
 import it.unisa.diem.softeng.prenotazioneaule.servizi.RicercaDisponibilita;
 import java.time.LocalDate;
@@ -20,11 +22,18 @@ public class OccupazioneController implements Aggiornabile {
 
     private final RicercaDisponibilita ricerca;
     private final GestorePrenotazioni gestorePrenotazioni;
+    private final GestoreDocenti gestoreDocenti;
+    private final GestoreAule gestoreAule;
+    private final FinestraPrincipaleController finestra;
     private final GrigliaSettimanale griglia = new GrigliaSettimanale();
 
-    public OccupazioneController(RicercaDisponibilita ricerca, GestorePrenotazioni gestorePrenotazioni) {
+    public OccupazioneController(RicercaDisponibilita ricerca, GestorePrenotazioni gestorePrenotazioni,
+            GestoreDocenti gestoreDocenti, GestoreAule gestoreAule, FinestraPrincipaleController finestra) {
         this.ricerca = ricerca;
         this.gestorePrenotazioni = gestorePrenotazioni;
+        this.gestoreDocenti = gestoreDocenti;
+        this.gestoreAule = gestoreAule;
+        this.finestra = finestra;
     }
 
     /** @brief Mostra l'occupazione settimanale di un'aula (FI1.6, FI3.11). */

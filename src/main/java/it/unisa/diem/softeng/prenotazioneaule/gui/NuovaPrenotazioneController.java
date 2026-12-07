@@ -8,6 +8,9 @@ package it.unisa.diem.softeng.prenotazioneaule.gui;
 import it.unisa.diem.softeng.prenotazioneaule.modello.Aula;
 import it.unisa.diem.softeng.prenotazioneaule.modello.Docente;
 import it.unisa.diem.softeng.prenotazioneaule.modello.FasciaOraria;
+import it.unisa.diem.softeng.prenotazioneaule.servizi.GestoreAule;
+import it.unisa.diem.softeng.prenotazioneaule.servizi.GestoreDocenti;
+import it.unisa.diem.softeng.prenotazioneaule.servizi.GestorePrenotazioni;
 import it.unisa.diem.softeng.prenotazioneaule.servizi.RicercaDisponibilita;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -24,12 +27,19 @@ import javafx.fxml.FXML;
 public class NuovaPrenotazioneController {
 
     private final RicercaDisponibilita ricerca;
+    private final GestorePrenotazioni gestorePrenotazioni;
+    private final GestoreDocenti gestoreDocenti;
+    private final GestoreAule gestoreAule;
     private final GrigliaSettimanale griglia = new GrigliaSettimanale();
     private final List<FasciaOraria> fasceScelte = new ArrayList<>();
     private final Map<FasciaOraria, Aula> auleScelte = new HashMap<>();
 
-    public NuovaPrenotazioneController(RicercaDisponibilita ricerca) {
+    public NuovaPrenotazioneController(RicercaDisponibilita ricerca, GestorePrenotazioni gestorePrenotazioni,
+            GestoreDocenti gestoreDocenti, GestoreAule gestoreAule) {
         this.ricerca = ricerca;
+        this.gestorePrenotazioni = gestorePrenotazioni;
+        this.gestoreDocenti = gestoreDocenti;
+        this.gestoreAule = gestoreAule;
     }
 
     /** @brief Arrivando dall'occupazione di un docente: fascia già selezionata e docente già scelto (FI3.17). */

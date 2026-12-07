@@ -5,6 +5,11 @@
  */
 package it.unisa.diem.softeng.prenotazioneaule.gui;
 
+import it.unisa.diem.softeng.prenotazioneaule.servizi.GestoreArchivio;
+import it.unisa.diem.softeng.prenotazioneaule.servizi.GestoreAule;
+import it.unisa.diem.softeng.prenotazioneaule.servizi.GestoreDocenti;
+import it.unisa.diem.softeng.prenotazioneaule.servizi.GestorePrenotazioni;
+import it.unisa.diem.softeng.prenotazioneaule.servizi.RicercaDisponibilita;
 import java.io.IOException;
 import javafx.scene.control.Label;
 import java.net.URL;
@@ -27,6 +32,20 @@ public class FinestraPrincipaleController implements Initializable {
     
     @FXML private BorderPane radice;
     @FXML private Label ultimoSalvataggio;
+    
+    private final GestoreArchivio gestoreArchivio;
+    private final GestoreAule gestoreAule;
+    private final GestoreDocenti gestoreDocenti;
+    private final GestorePrenotazioni gestorePrenotazioni;
+    private final RicercaDisponibilita ricerca;
+
+    public FinestraPrincipaleController(GestoreArchivio gestoreArchivio, GestoreAule gestoreAule, GestoreDocenti gestoreDocenti, GestorePrenotazioni gestorePrenotazioni, RicercaDisponibilita ricerca) {
+        this.gestoreArchivio = gestoreArchivio;
+        this.gestoreAule = gestoreAule;
+        this.gestoreDocenti = gestoreDocenti;
+        this.gestorePrenotazioni = gestorePrenotazioni;
+        this.ricerca = ricerca;
+    }
 
     /**
      * Initializes the controller class.
