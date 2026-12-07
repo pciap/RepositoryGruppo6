@@ -7,6 +7,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 public class Archivio implements Serializable {
 
@@ -59,33 +60,60 @@ public class Archivio implements Serializable {
     public void segnaModificato() {
         modificato = true;
     }
-/** @brief Tutte le prenotazioni, lista non modificabile. */
+/**
+ * @brief Tutte le prenotazioni, lista non modificabile.
+ * @return La lista non modificabile delle prenotazioni.
+ */
 public List<Prenotazione> getPrenotazioni() {
-    throw new UnsupportedOperationException("Da implementare");
+    return Collections.unmodifiableList(prenotazioni);
 }
 
-/** @brief Le prenotazioni che soddisfano la condizione. */
+/**
+ * @brief Le prenotazioni che soddisfano la condizione.
+ * @param condizione La condizione da verificare.
+ * @return Una nuova lista delle prenotazioni selezionate.
+ */
 public List<Prenotazione> prenotazioniCon(Predicate<Prenotazione> condizione) {
-    throw new UnsupportedOperationException("Da implementare");
+    return prenotazioni.stream()
+            .filter(condizione)
+            .collect(Collectors.toList());
 }
 
-/** @brief Aggiunge tutte le prenotazioni date e segna l'archivio come modificato. */
+/**
+ * @brief Aggiunge tutte le prenotazioni date e segna l'archivio come modificato.
+ * @param nuove Le prenotazioni da aggiungere.
+ */
 public void aggiungiPrenotazioni(Collection<Prenotazione> nuove) {
-    throw new UnsupportedOperationException("Da implementare");
+    prenotazioni.addAll(nuove);
+    segnaModificato();
 }
 
-/** @brief Rimuove tutte le prenotazioni date e segna l'archivio come modificato. */
+/**
+ * @brief Rimuove tutte le prenotazioni date e segna l'archivio come modificato.
+ * @param vecchie Le prenotazioni da rimuovere.
+ */
 public void rimuoviPrenotazioni(Collection<Prenotazione> vecchie) {
-    throw new UnsupportedOperationException("Da implementare");
+    prenotazioni.removeAll(vecchie);
+    segnaModificato();
 }
 
-/** @brief Rimuove l'aula e, prima, tutte le sue prenotazioni (FI1.3). */
+/**
+ * @brief Rimuove l'aula e, prima, tutte le sue prenotazioni (FI1.3).
+ * @param aula L'aula da rimuovere.
+ */
 public void rimuoviAula(Aula aula) {
-    throw new UnsupportedOperationException("Da implementare");
+    prenotazioni.removeIf(p -> p.getAula() == aula);
+    aule.remove(aula);
+    segnaModificato();
 }
 
-/** @brief Rimuove il docente e, prima, tutte le sue prenotazioni (FI2.3). */
+/**
+ * @brief Rimuove il docente e, prima, tutte le sue prenotazioni (FI2.3).
+ * @param docente Il docente da rimuovere.
+ */
 public void rimuoviDocente(Docente docente) {
-    throw new UnsupportedOperationException("Da implementare");
+    prenotazioni.removeIf(p -> p.getDocente() == docente);
+    docenti.remove(docente);
+    segnaModificato();
 }
 }
