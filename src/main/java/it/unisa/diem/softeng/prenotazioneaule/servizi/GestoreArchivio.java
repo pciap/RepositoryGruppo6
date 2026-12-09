@@ -28,31 +28,46 @@ public class GestoreArchivio {
 
     /** @brief Carica dal file se esiste, altrimenti dall'archivio iniziale (FI4.2, NF11). */
     public Archivio carica() throws IOException {
-        throw new UnsupportedOperationException("Da implementare");
+        if(file.esiste()){
+        
+            archivio = file.carica();
+            partitoDaIniziale = false;
+        }else{
+            archivio = iniziale.carica();
+            partitoDaIniziale = true;
+        }
+        return archivio;
     }
 
     /** @brief true se all'avvio il file mancava ed è stato usato l'archivio iniziale. */
     public boolean isPartitoDaIniziale() {
-        throw new UnsupportedOperationException("Da implementare");
+        return partitoDaIniziale;
     }
 
     /** @brief Salva subito l'archivio sul file: pulsante Salva (FI4.1). */
     public void salva() throws IOException {
-        throw new UnsupportedOperationException("Da implementare");
+       
+        file.salva(archivio);
+        archivio.segnaSalvato();
+        this.ultimoSalvataggio = LocalDateTime.now(orologio);
     }
 
     /** @brief Salva solo se ci sono modifiche; lo chiama il timer ogni 10 minuti (FI4.4). */
     public boolean salvaSeModificato() throws IOException {
-        throw new UnsupportedOperationException("Da implementare");
+        if(!archivio.isModificato()){
+                return false;
+        }
+        salva();
+        return true;
     }
 
     /** @brief true se ci sono modifiche non salvate, per l'avviso alla chiusura (FI4.3). */
     public boolean haModificheNonSalvate() {
-        throw new UnsupportedOperationException("Da implementare");
+        return archivio != null && archivio.isModificato();
     }
 
     /** @brief Ora dell'ultimo salvataggio, se c'è stato (IU3.4). */
     public Optional<LocalDateTime> getUltimoSalvataggio() {
-        throw new UnsupportedOperationException("Da implementare");
+        return Optional.ofNullable(ultimoSalvataggio);
     }
 }
