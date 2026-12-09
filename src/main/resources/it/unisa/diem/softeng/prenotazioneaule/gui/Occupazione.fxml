@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<AnchorPane id="AnchorPane" prefHeight="600.0" prefWidth="900.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8" fx:controller="it.unisa.diem.softeng.prenotazioneaule.gui.OccupazioneController">
+   <children>
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="12.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <padding>
+            <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+         </padding>
+         <children>
+            <Label fx:id="titolo" text="Visualizza occupazione" />
+            <HBox alignment="CENTER_LEFT" prefWidth="200.0" spacing="8.0">
+               <children>
+                  <ComboBox fx:id="sceltaAula" prefWidth="220.0" promptText="Scegli un'aula" />
+                  <Button mnemonicParsing="false" onAction="#settimanaPrecedente" text="&lt;&lt;" />
+                  <Button mnemonicParsing="false" onAction="#settimanaSuccessiva" text="&gt;&gt;" />
+                  <DatePicker fx:id="sceltaData" onAction="#vaiAllaData" promptText="Vai alla data" />
+               </children>
+            </HBox>
+            <StackPane fx:id="contenitoreGriglia" prefHeight="150.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
