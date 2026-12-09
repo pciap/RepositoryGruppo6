@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12.0" prefWidth="400.0"
+      xmlns:fx="http://javafx.com/fxml/1"
+      xmlns="http://javafx.com/javafx/8"
+      fx:controller="it.unisa.diem.softeng.prenotazioneaule.gui.ModuloDocenteController">
+
+    <padding>
+        <Insets bottom="16.0" left="16.0"
+                right="16.0" top="16.0"/>
+    </padding>
+
+    <children>
+        <Label text="E-mail"/>
+        <TextField fx:id="campoEmail"
+                   promptText="E-mail"/>
+
+        <Label text="Nome"/>
+        <TextField fx:id="campoNome"
+                   promptText="Nome"/>
+
+        <Label text="Cognome"/>
+        <TextField fx:id="campoCognome"
+                   promptText="Cognome"/>
+
+        <Label fx:id="messaggio"
+               wrapText="true"
+               style="-fx-text-fill: red;"/>
+
+        <HBox spacing="8.0">
+            <children>
+                <Button text="Conferma"
+                        onAction="#conferma"/>
+                <Button text="Annulla"
+                        onAction="#annulla"/>
+            </children>
+        </HBox>
+    </children>
+</VBox>
