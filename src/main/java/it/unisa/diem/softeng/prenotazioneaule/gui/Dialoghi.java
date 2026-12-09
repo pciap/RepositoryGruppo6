@@ -6,6 +6,9 @@
 package it.unisa.diem.softeng.prenotazioneaule.gui;
 
 import java.util.Optional;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 
 /**
@@ -15,27 +18,32 @@ import javafx.scene.control.ButtonType;
  */
 public class Dialoghi {
     
+    public static final ButtonType SALVA = new ButtonType("Salva", ButtonBar.ButtonData.YES);
+    public static final ButtonType NON_SALVARE = new ButtonType("Non salvare", ButtonBar.ButtonData.NO);
+    
     private Dialoghi() {
     }
 
     /** @brief Mostra un errore con il campo e la regola violata (IU3.1). */
     public static void errore(String messaggio) {
-        throw new UnsupportedOperationException("Da implementare");
+        new Alert(Alert.AlertType.ERROR, messaggio).showAndWait();
     }
 
     /** @brief Mostra un messaggio informativo. */
     public static void info(String messaggio) {
-        throw new UnsupportedOperationException("Da implementare");
+        new Alert(Alert.AlertType.INFORMATION, messaggio).showAndWait();
     }
 
     /** @brief Chiede conferma prima di un'azione; true se l'operatore preme OK (IU3.2). */
     public static boolean conferma(String messaggio) {
-        throw new UnsupportedOperationException("Da implementare");
+        Optional<ButtonType> scelta = new Alert(Alert.AlertType.CONFIRMATION, messaggio).showAndWait();
+        return scelta.isPresent() && scelta.get() == ButtonType.OK;
     }
 
-    /** @brief Alla chiusura chiede se salvare: Sì, No o Annulla (FI4.3). */
+    /** @brief Alla chiusura chiede se salvare: Salva, Non Salvare o Annulla (FI4.3). */
     public static Optional<ButtonType> chiediSalvataggio() {
-        throw new UnsupportedOperationException("Da implementare");
+      Alert alert=  new Alert(AlertType.CONFIRMATION, "Ci sono modifiche non salvate. Vuoi salvarle prima di uscire?", SALVA, NON_SALVARE, ButtonType.CANCEL);
+        return alert.showAndWait();
     }
     
 }
