@@ -72,7 +72,7 @@ public class App extends Application {
         finestra.show();
         controller.avviaSalvataggioAutomatico();                     // FI4.4
         if (gestoreArchivio.isPartitoDaIniziale()) {
-            Dialoghi.info("Archivio non trovato: si parte dall'archivio iniziale con aule e docenti.");
+            Dialoghi.info("Archivio non trovato: si parte da un archivio vuoto.Inserisci aule e docenti dal menu.");
         }
     }
 }
