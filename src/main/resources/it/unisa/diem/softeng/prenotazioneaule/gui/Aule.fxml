@@ -7,7 +7,6 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-
 <AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8" fx:controller="it.unisa.diem.softeng.prenotazioneaule.gui.AuleController">
    <children>
       <VBox spacing="12.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
@@ -36,7 +35,15 @@
                   <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                </columnResizePolicy>
             </TableView>
-            <HBox spacing="8.0" />
+            <HBox spacing="8.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#nuova" text="Nuova aula" />
+                  <Button mnemonicParsing="false" onAction="#modifica" text="Modifica" />
+                  <Button mnemonicParsing="false" onAction="#cancella" text="Cancella" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button mnemonicParsing="false" onAction="#apriOccupazione" text="Occupazione settimanale" />
+               </children>
+            </HBox>
          </children>
       </VBox>
    </children>
