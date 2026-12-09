@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="it.unisa.diem.softeng.prenotazioneaule.gui.ModuloPrenotazioneController"
+      spacing="10" prefWidth="550">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <Label text="Modulo prenotazione"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <Label fx:id="riepilogo" wrapText="true"/>
+
+    <Label text="Docente"/>
+
+    <HBox spacing="10">
+        <ComboBox fx:id="sceltaDocente" prefWidth="300"/>
+        <Button text="Nuovo docente" onAction="#nuovoDocente"/>
+    </HBox>
+
+    <Label text="Tipo attività"/>
+    <ComboBox fx:id="sceltaTipo" prefWidth="300"/>
+
+    <Label text="Denominazione"/>
+    <TextField fx:id="campoDenominazione"/>
+
+    <VBox fx:id="campiModifica" spacing="8"
+          visible="false" managed="false">
+
+        <Label text="Aula"/>
+        <ComboBox fx:id="sceltaAula" prefWidth="300"/>
+
+        <Label text="Data"/>
+        <DatePicker fx:id="sceltaData"/>
+
+        <Label text="Ora inizio"/>
+        <ComboBox fx:id="sceltaInizio"/>
+
+        <Label text="Ora fine"/>
+        <ComboBox fx:id="sceltaFine"/>
+
+    </VBox>
+
+    <Label fx:id="messaggio"
+           style="-fx-text-fill: red;"
+           wrapText="true"/>
+
+    <ListView fx:id="conflitti"
+              visible="false" prefHeight="100"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Conferma" onAction="#conferma"/>
+        <Button text="Annulla" onAction="#annulla"/>
+    </HBox>
+
+</VBox>
