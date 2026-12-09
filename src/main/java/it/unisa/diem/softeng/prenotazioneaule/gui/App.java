@@ -1,7 +1,21 @@
-
 package it.unisa.diem.softeng.prenotazioneaule.gui;
 
+import it.unisa.diem.softeng.prenotazioneaule.modello.Archivio;
+import it.unisa.diem.softeng.prenotazioneaule.persistenza.ArchivioIniziale;
+import it.unisa.diem.softeng.prenotazioneaule.persistenza.ArchivioSerializzato;
+import it.unisa.diem.softeng.prenotazioneaule.persistenza.FormatoSerializzato;
+import it.unisa.diem.softeng.prenotazioneaule.servizi.GestoreArchivio;
+import it.unisa.diem.softeng.prenotazioneaule.servizi.GestoreAule;
+import it.unisa.diem.softeng.prenotazioneaule.servizi.GestoreDocenti;
+import it.unisa.diem.softeng.prenotazioneaule.servizi.GestorePrenotazioni;
+import it.unisa.diem.softeng.prenotazioneaule.servizi.RicercaDisponibilita;
+import it.unisa.diem.softeng.prenotazioneaule.servizi.VerificaPrenotazioni;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.Clock;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -13,22 +27,52 @@ import javafx.stage.Stage;
  * @brief Punto di avvio dell'App
  */
 public class App extends Application {
-    
-    public static void main(String[] args){
-    
+
+    public static void main(String[] args) {
+
         launch(args);
-    
+
     }
-    
+
     @Override
-    public void start(Stage finestra) throws Exception{
-        
-        FXMLLoader loader =new FXMLLoader(getClass().getResource("FinestraPrincipale.fxml"));
-        Parent root = loader.load();
-        finestra.setScene(new Scene(root, 1000, 700));
+    public void start(Stage finestra) throws Exception {
+        // 1. persistenza e caricamento (FI4.2)
+        FormatoSerializzato formato = new FormatoSerializzato();
+        Path percorso = Paths.get(System.getProperty("user.home"), "PrenotazioneAule", "archivio.obj");
+        GestoreArchivio gestoreArchivio = new GestoreArchivio(
+                new ArchivioSerializzato(percorso, formato),
+                new ArchivioIniziale("/archivio-iniziale.obj", formato),
+                Clock.systemDefaultZone());
+        Archivio archivio;
+        try {
+            archivio = gestoreArchivio.carica();
+        } catch (IOException e) {
+            Dialoghi.errore("Il file dell'archivio non si può leggere: " + e.getMessage());
+            Platform.exit();                                    // flusso 2b di UC16: non si tocca il file
+            return;
+        }
+
+        // 2. servizi, tutti sullo stesso archivio
+        Clock orologio = Clock.systemDefaultZone();
+        GestoreAule gestoreAule = new GestoreAule(archivio);
+        GestoreDocenti gestoreDocenti = new GestoreDocenti(archivio);
+        GestorePrenotazioni gestorePrenotazioni
+                = new GestorePrenotazioni(archivio, new VerificaPrenotazioni(archivio, orologio));
+        RicercaDisponibilita ricerca = new RicercaDisponibilita(archivio);
+
+        // 3. finestra principale
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("FinestraPrincipale.fxml"));
+        loader.setControllerFactory(tipo -> new FinestraPrincipaleController(
+                gestoreArchivio, gestoreAule, gestoreDocenti, gestorePrenotazioni, ricerca));
+        Parent radice = loader.load();
+        FinestraPrincipaleController controller = loader.getController();
+        finestra.setScene(new Scene(radice, 1000, 700));
         finestra.setTitle("App Prenotazioni Aule");
+        finestra.setOnCloseRequest(controller::confermaChiusura);   // FI4.3
         finestra.show();
-    
-    
-    }   
+        controller.avviaSalvataggioAutomatico();                     // FI4.4
+        if (gestoreArchivio.isPartitoDaIniziale()) {
+            Dialoghi.info("Archivio non trovato: si parte dall'archivio iniziale con aule e docenti.");
+        }
+    }
 }
