@@ -31,29 +31,29 @@ public class MenuController implements Initializable {
         // TODO
     }
 
-@FXML
-private void apriOccupazione(){
+    @FXML
+    private void apriOccupazione() {
 
-    System.out.println("Occupazione");
-}
+        finestra.apri("Occupazione.fxml");
+    }
 
-@FXML
-private void apriNuovaPrenotazione(){
+    @FXML
+    private void apriNuovaPrenotazione() {
 
-    System.out.println("Nuova Prenotazione");
-}
+        finestra.apri("NuovaPrenotazione.fxml");
+    }
 
-@FXML
-private void apriAule(){
+    @FXML
+    private void apriAule() {
 
-    System.out.println("Aule");
-}
+        finestra.apri("Aule.fxml");
+    }
 
-@FXML
-private void apriDocenti(){
+    @FXML
+    private void apriDocenti() {
 
-    System.out.println("Docenti");
+        finestra.apri("Docenti.fxml");
 
-}
-    
+    }
+
 }
