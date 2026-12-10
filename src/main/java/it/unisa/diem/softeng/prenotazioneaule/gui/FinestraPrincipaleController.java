@@ -26,6 +26,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.WindowEvent;
@@ -41,6 +42,8 @@ public class FinestraPrincipaleController implements Initializable {
     private BorderPane radice;
     @FXML
     private Label ultimoSalvataggio;
+    @FXML
+    private Button pulsanteMenu;
 
     private static final DateTimeFormatter ORA = DateTimeFormatter.ofPattern("HH:mm");
 
@@ -137,6 +140,7 @@ public class FinestraPrincipaleController implements Initializable {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
             loader.setControllerFactory(this::creaController);
             mostra(loader.load());
+            pulsanteMenu.setDisable("Menu.fxml".equals(fxml));   // nel menu "← Menu" non serve
             T controller = loader.getController();
             if (controller instanceof Aggiornabile) {
                 ((Aggiornabile) controller).aggiorna();

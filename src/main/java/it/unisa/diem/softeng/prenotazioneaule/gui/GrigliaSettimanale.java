@@ -3,13 +3,16 @@ package it.unisa.diem.softeng.prenotazioneaule.gui;
 import it.unisa.diem.softeng.prenotazioneaule.modello.GrigliaOraria;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.BiConsumer;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
@@ -22,6 +25,8 @@ public class GrigliaSettimanale extends GridPane {
 
     private static final String STILE_LIBERA =
             "-fx-border-color: #c9d0d9; -fx-background-color: white; -fx-padding: 4;";
+    private static final String STILE_PASSATA =
+            "-fx-border-color: #c9d0d9; -fx-background-color: #e4e7eb; -fx-padding: 4;";
     private static final String STILE_OCCUPATA =
             "-fx-border-color: #c9d0d9; -fx-background-color: #f8d7a8; -fx-padding: 4;";
     private static final DateTimeFormatter GIORNO =
@@ -29,6 +34,7 @@ public class GrigliaSettimanale extends GridPane {
 
     private LocalDate lunedi;
     private final Map<String, Label> caselle = new HashMap<>();
+    private final Set<String> passate = new HashSet<>();   // caselle già iniziate: grigie
     private BiConsumer<LocalDate, LocalTime> onCasellaCliccata;
     private Runnable onSettimanaCambiata;
 
@@ -57,6 +63,7 @@ public class GrigliaSettimanale extends GridPane {
         lunedi = giorno.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
         getChildren().clear();
         caselle.clear();
+        passate.clear();
         List<LocalDate> giorni = GrigliaOraria.giorniDellaSettimana(lunedi);
         List<LocalTime> orari = GrigliaOraria.orari(); // 8:30, 9:30, ..., 18:30
         for (int c = 0; c < giorni.size(); c++) {
@@ -70,7 +77,10 @@ public class GrigliaSettimanale extends GridPane {
                 Label casella = new Label();
                 casella.setPrefSize(150, 36);
                 casella.setWrapText(true);
-                casella.setStyle(STILE_LIBERA);
+                if (LocalDateTime.of(data, ora).isBefore(LocalDateTime.now())) {
+                    passate.add(chiave(data, ora));
+                }
+                casella.setStyle(stileBase(chiave(data, ora)));
                 casella.setOnMouseClicked(e -> {
                     if (onCasellaCliccata != null) {
                         onCasellaCliccata.accept(data, ora);
@@ -103,9 +113,9 @@ public class GrigliaSettimanale extends GridPane {
      * @brief Svuota tutte le caselle riportandole allo stile libero.
      */
     public void svuota() {
-        for (Label casella : caselle.values()) {
-            casella.setText("");
-            casella.setStyle(STILE_LIBERA);
+        for (Map.Entry<String, Label> voce : caselle.entrySet()) {
+            voce.getValue().setText("");
+            voce.getValue().setStyle(stileBase(voce.getKey()));
         }
     }
 
@@ -120,7 +130,23 @@ public class GrigliaSettimanale extends GridPane {
         Label casella = caselle.get(chiave(giorno, inizio));
         if (casella != null) { // fuori dalla settimana mostrata: niente
             casella.setText(testo);
-            casella.setStyle(occupata ? STILE_OCCUPATA : STILE_LIBERA);
+            casella.setStyle(occupata ? STILE_OCCUPATA : stileBase(chiave(giorno, inizio)));
+        }
+    }
+
+    /**
+     * @brief Scrive il testo in una casella occupata colorandola con il colore dato,
+     * per esempio un colore diverso per ogni docente.
+     * @param giorno la data della casella
+     * @param inizio l'ora di inizio della fascia
+     * @param testo il testo da visualizzare nella casella
+     * @param colore il colore di sfondo in formato CSS, per esempio "#cfe3f7"
+     */
+    public void scriviCasella(LocalDate giorno, LocalTime inizio, String testo, String colore) {
+        Label casella = caselle.get(chiave(giorno, inizio));
+        if (casella != null) {
+            casella.setText(testo);
+            casella.setStyle("-fx-border-color: #c9d0d9; -fx-background-color: " + colore + "; -fx-padding: 4;");
         }
     }
 
@@ -138,6 +164,11 @@ public class GrigliaSettimanale extends GridPane {
      */
     public void setOnSettimanaCambiata(Runnable azione) {
         onSettimanaCambiata = azione;
+    }
+
+    /** @brief Stile di una casella non occupata: grigio se la fascia è già iniziata (ED3.6). */
+    private String stileBase(String chiave) {
+        return passate.contains(chiave) ? STILE_PASSATA : STILE_LIBERA;
     }
 
     private static String chiave(LocalDate data, LocalTime ora) {

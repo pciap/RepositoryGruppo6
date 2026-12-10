@@ -79,6 +79,18 @@ public class AuleController implements Aggiornabile {
     /**
      * @brief Applica i criteri di ricerca inseriti (FI1.5).
      */
+    /**
+     * @brief Svuota i criteri di ricerca e mostra di nuovo tutte le aule (FI1.4).
+     */
+    @FXML
+    private void mostraTutte() {
+        campoTesto.clear();
+        campoEdificio.clear();
+        campoPiano.clear();
+        campoCapienza.clear();
+        aggiorna();
+    }
+
     @FXML
     private void cerca() {
         try {

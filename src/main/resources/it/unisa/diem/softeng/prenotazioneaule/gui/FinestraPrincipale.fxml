@@ -15,7 +15,7 @@
       <HBox alignment="CENTER_LEFT" spacing="10">
          <padding><Insets bottom="8" left="8" right="8" top="8" /></padding>
          <children>
-            <Button onAction="#tornaAlMenu" text="← Menu" />
+            <Button fx:id="pulsanteMenu" onAction="#tornaAlMenu" text="← Menu" />
             <Button onAction="#salva" text="Salva" />
             <Label fx:id="ultimoSalvataggio" text="Non ancora salvato" />
          </children>

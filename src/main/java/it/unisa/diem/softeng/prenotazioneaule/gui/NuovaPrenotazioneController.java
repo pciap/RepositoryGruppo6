@@ -21,6 +21,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -51,6 +52,7 @@ public class NuovaPrenotazioneController {
     };
 
     @FXML private TextField campoTesto, campoEdificio, campoPiano, campoCapienza;
+    @FXML private CheckBox ricorrente;
     @FXML private DatePicker dataTermine;
     @FXML private StackPane contenitoreGriglia;
     @FXML private VBox risultati;
@@ -78,6 +80,7 @@ public class NuovaPrenotazioneController {
         contenitoreGriglia.getChildren().add(griglia);
         griglia.setOnCasellaCliccata(this::casellaCliccata);
         griglia.setOnSettimanaCambiata(this::ridisegnaSelezione);
+        dataTermine.valueProperty().addListener((valore, prima, dopo) -> dimenticaAule());
     }
 
     @FXML
@@ -104,6 +107,7 @@ public class NuovaPrenotazioneController {
     private void casellaCliccata(LocalDate giorno, LocalTime inizio) {
         LocalDateTime casella = LocalDateTime.of(giorno, inizio);
         if (casella.isBefore(LocalDateTime.now())) {
+            Dialoghi.info("Non è possibile prenotare una fascia già passata"); // ED3.6
             return; // IU2.4: le fasce passate non si scelgono
         }
         if (!selezionate.remove(casella)) { // c'era: tolta; non c'era: aggiunta
@@ -144,6 +148,25 @@ public class NuovaPrenotazioneController {
     }
 
     /** @brief Cerca le aule libere per ogni fascia scelta, con data di termine e filtri (FI3.1, FI3.2). */
+    /**
+     * @brief Casella "Ricorrente": il calendario del termine si usa solo per le prenotazioni
+     * ricorrenti (FI3.5, ED3.7); togliendo la spunta il termine si cancella.
+     */
+    @FXML
+    private void ricorrenteCambiato() {
+        dataTermine.setDisable(!ricorrente.isSelected());
+        if (!ricorrente.isSelected()) {
+            dataTermine.setValue(null);
+        }
+        dimenticaAule();
+    }
+
+    /** @brief Le aule trovate valgono solo per le scelte fatte prima: si devono cercare di nuovo. */
+    private void dimenticaAule() {
+        risultati.getChildren().clear();
+        auleScelte.clear();
+    }
+
     @FXML
     private void cerca() {
         if (fasceScelte.isEmpty()) {
@@ -159,6 +182,10 @@ public class NuovaPrenotazioneController {
                     capienza.isEmpty() ? 0 : Integer.parseInt(capienza));
         } catch (NumberFormatException e) {
             Dialoghi.errore("Piano e capienza minima devono essere numeri interi");
+            return;
+        }
+        if (ricorrente.isSelected() && dataTermine.getValue() == null) {
+            Dialoghi.errore("Scegli la data di termine della ricorrenza");
             return;
         }
         LocalDate dataFine = dataTermine.getValue();

@@ -72,6 +72,9 @@ public class OccupazioneController implements Aggiornabile {
     private final GrigliaSettimanale griglia = new GrigliaSettimanale();
 
     private final Map<String, Prenotazione> occupate = new HashMap<>();
+    /** Colori delle prenotazioni: uno per docente, nell'ordine dell'elenco dei docenti. */
+    private static final String[] COLORI_DOCENTI = {
+        "#f8d7a8", "#cfe3f7", "#d4edda", "#f5c6cb", "#e2d5f1", "#fff3b0", "#c8ece9", "#f1d3c1"};
     private Aula aula;
     private Docente docente;
 
@@ -145,13 +148,15 @@ public class OccupazioneController implements Aggiornabile {
         if (aula == null && docente == null) {
             return;
         }
+        List<Docente> docenti = gestoreDocenti.elenco();
         List<Prenotazione> settimana = aula != null
                 ? ricerca.prenotazioniAula(aula, griglia.getLunedi())
                 : ricerca.prenotazioniDocente(docente, griglia.getLunedi());
         for (Prenotazione p : settimana) {
             FasciaOraria f = p.getFascia();
             for (LocalTime ora = f.getInizio(); ora.isBefore(f.getFine()); ora = ora.plusHours(1)) {
-                griglia.scriviCasella(f.getData(), ora, testo(p), true);
+                String colore = COLORI_DOCENTI[Math.max(0, docenti.indexOf(p.getDocente())) % COLORI_DOCENTI.length];
+                griglia.scriviCasella(f.getData(), ora, testo(p), colore);
                 occupate.put(f.getData() + " " + ora, p);
             }
         }
@@ -181,6 +186,8 @@ public class OccupazioneController implements Aggiornabile {
             if (!LocalDateTime.of(giorno, inizio).isBefore(LocalDateTime.now())) {
                 NuovaPrenotazioneController nuova = finestra.apri("NuovaPrenotazione.fxml");
                 nuova.preimposta(new FasciaOraria(giorno, inizio, inizio.plusHours(1)), docente);
+            } else {
+                Dialoghi.info("Non è possibile prenotare una fascia già passata"); // ED3.6
             }
             return;
         }

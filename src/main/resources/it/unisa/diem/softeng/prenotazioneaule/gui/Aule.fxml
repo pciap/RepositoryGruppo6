@@ -21,6 +21,7 @@
                   <TextField fx:id="campoPiano" prefWidth="80.0" promptText="Piano" />
                   <TextField fx:id="campoCapienza" maxWidth="130.0" promptText="Capienza" />
                   <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#cerca" text="Cerca" />
+                  <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#mostraTutte" text="Visualizza tutte" />
                </children>
             </HBox>
             <TableView fx:id="tabella" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
