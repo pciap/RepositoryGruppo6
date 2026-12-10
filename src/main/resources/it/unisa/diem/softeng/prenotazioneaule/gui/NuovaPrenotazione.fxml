@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane id="AnchorPane" prefHeight="600.0" prefWidth="900.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8" fx:controller="it.unisa.diem.softeng.prenotazioneaule.gui.NuovaPrenotazioneController">
+   <children>
+      <VBox spacing="12.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <padding>
+            <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+         </padding>
+         <children>
+            <Label text="Nuova prenotazione: scegli le fasce nella griglia, poi cerca le aule libere" />
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+               <children>
+                  <TextField fx:id="campoTesto" promptText="Nome o codice" />
+                  <TextField fx:id="campoEdificio" prefWidth="110.0" promptText="Edificio" />
+                  <TextField fx:id="campoPiano" prefWidth="70.0" promptText="Piano" />
+                  <TextField fx:id="campoCapienza" prefWidth="110.0" promptText="Capienza min." />
+                  <DatePicker fx:id="dataTermine" promptText="Termine serie (vuoto = singola)" />
+                  <Button mnemonicParsing="false" onAction="#cerca" text="Cerca" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#settimanaPrecedente" text="&lt;&lt;" />
+                  <Button mnemonicParsing="false" onAction="#settimanaSuccessiva" text="&gt;&gt;" />
+               </children>
+            </HBox>
+            <HBox spacing="12.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <StackPane fx:id="contenitoreGriglia" prefWidth="640.0" HBox.hgrow="ALWAYS" />
+                  <ScrollPane fitToWidth="true" prefWidth="220.0">
+                     <content>
+                        <VBox fx:id="risultati" spacing="6.0" />
+                     </content>
+                  </ScrollPane>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_RIGHT">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#prenota" text="Prenota" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

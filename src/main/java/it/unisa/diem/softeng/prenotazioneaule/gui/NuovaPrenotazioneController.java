@@ -1,38 +1,69 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package it.unisa.diem.softeng.prenotazioneaule.gui;
 
 import it.unisa.diem.softeng.prenotazioneaule.modello.Aula;
 import it.unisa.diem.softeng.prenotazioneaule.modello.Docente;
 import it.unisa.diem.softeng.prenotazioneaule.modello.FasciaOraria;
+import it.unisa.diem.softeng.prenotazioneaule.servizi.FiltroAule;
 import it.unisa.diem.softeng.prenotazioneaule.servizi.GestoreAule;
 import it.unisa.diem.softeng.prenotazioneaule.servizi.GestoreDocenti;
 import it.unisa.diem.softeng.prenotazioneaule.servizi.GestorePrenotazioni;
 import it.unisa.diem.softeng.prenotazioneaule.servizi.RicercaDisponibilita;
+import java.io.IOException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeSet;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import javafx.util.StringConverter;
 
 /**
- *
+ * @brief Schermata Nuova prenotazione: fasce dalla griglia, aule libere,
+ *        scelta dell'aula (UC9).
  * @author paolo
- * @brief Schermata Nuova prenotazione: fasce dalla griglia, aule libere, scelta dell'aula (UC9). */
+ */
 public class NuovaPrenotazioneController {
+
+    private static final StringConverter<Aula> CONVERTITORE_AULA = new StringConverter<Aula>() {
+        @Override
+        public String toString(Aula a) {
+            return a == null ? "" : a.getCodice() + " - " + a.getNome();
+        }
+
+        @Override
+        public Aula fromString(String testo) {
+            return null; // non si scrive a mano
+        }
+    };
+
+    @FXML private TextField campoTesto, campoEdificio, campoPiano, campoCapienza;
+    @FXML private DatePicker dataTermine;
+    @FXML private StackPane contenitoreGriglia;
+    @FXML private VBox risultati;
 
     private final RicercaDisponibilita ricerca;
     private final GestorePrenotazioni gestorePrenotazioni;
     private final GestoreDocenti gestoreDocenti;
     private final GestoreAule gestoreAule;
     private final GrigliaSettimanale griglia = new GrigliaSettimanale();
+    private final TreeSet<LocalDateTime> selezionate = new TreeSet<>();
     private final List<FasciaOraria> fasceScelte = new ArrayList<>();
-    private final Map<FasciaOraria, Aula> auleScelte = new HashMap<>();
+    private final Map<FasciaOraria, Aula> auleScelte = new LinkedHashMap<>();
+    private Docente docenteProposto;
 
     public NuovaPrenotazioneController(RicercaDisponibilita ricerca, GestorePrenotazioni gestorePrenotazioni,
             GestoreDocenti gestoreDocenti, GestoreAule gestoreAule) {
@@ -42,30 +73,153 @@ public class NuovaPrenotazioneController {
         this.gestoreAule = gestoreAule;
     }
 
+    @FXML
+    private void initialize() {
+        contenitoreGriglia.getChildren().add(griglia);
+        griglia.setOnCasellaCliccata(this::casellaCliccata);
+        griglia.setOnSettimanaCambiata(this::ridisegnaSelezione);
+    }
+
+    @FXML
+    private void settimanaPrecedente() {
+        griglia.settimanaPrecedente();
+    }
+
+    @FXML
+    private void settimanaSuccessiva() {
+        griglia.settimanaSuccessiva();
+    }
+
     /** @brief Arrivando dall'occupazione di un docente: fascia già selezionata e docente già scelto (FI3.17). */
     public void preimposta(FasciaOraria fascia, Docente docente) {
-        throw new UnsupportedOperationException("Da implementare");
+        for (LocalTime ora = fascia.getInizio(); ora.isBefore(fascia.getFine()); ora = ora.plusHours(1)) {
+            selezionate.add(LocalDateTime.of(fascia.getData(), ora));
+        }
+        docenteProposto = docente;
+        ricalcolaFasce();
+        griglia.mostraSettimana(fascia.getData()); // ridisegna anche la selezione
     }
 
     /** @brief Seleziona o deseleziona una casella; caselle consecutive formano una fascia (IU2.6). */
     private void casellaCliccata(LocalDate giorno, LocalTime inizio) {
-        throw new UnsupportedOperationException("Da implementare");
+        LocalDateTime casella = LocalDateTime.of(giorno, inizio);
+        if (casella.isBefore(LocalDateTime.now())) {
+            return; // IU2.4: le fasce passate non si scelgono
+        }
+        if (!selezionate.remove(casella)) { // c'era: tolta; non c'era: aggiunta
+            selezionate.add(casella);
+        }
+        ricalcolaFasce();
+        ridisegnaSelezione();
+        risultati.getChildren().clear(); // le aule trovate prima non valgono più
+        auleScelte.clear();
+    }
+
+    private void ricalcolaFasce() { // caselle consecutive = una sola fascia
+        fasceScelte.clear();
+        LocalDateTime inizio = null;
+        LocalDateTime ultima = null;
+        for (LocalDateTime c : selezionate) {
+            if (ultima == null || !c.equals(ultima.plusHours(1))) {
+                aggiungiFascia(inizio, ultima);
+                inizio = c;
+            }
+            ultima = c;
+        }
+        aggiungiFascia(inizio, ultima);
+    }
+
+    private void aggiungiFascia(LocalDateTime inizio, LocalDateTime ultima) {
+        if (inizio != null) {
+            fasceScelte.add(new FasciaOraria(inizio.toLocalDate(), inizio.toLocalTime(),
+                    ultima.toLocalTime().plusHours(1)));
+        }
+    }
+
+    private void ridisegnaSelezione() {
+        griglia.svuota();
+        for (LocalDateTime c : selezionate) {
+            griglia.scriviCasella(c.toLocalDate(), c.toLocalTime(), "scelta", true);
+        }
     }
 
     /** @brief Cerca le aule libere per ogni fascia scelta, con data di termine e filtri (FI3.1, FI3.2). */
     @FXML
     private void cerca() {
-        throw new UnsupportedOperationException("Da implementare");
+        if (fasceScelte.isEmpty()) {
+            Dialoghi.info("Scegli almeno una fascia nella griglia");
+            return;
+        }
+        FiltroAule filtro;
+        try {
+            String piano = campoPiano.getText().trim();
+            String capienza = campoCapienza.getText().trim();
+            filtro = new FiltroAule(campoTesto.getText(), campoEdificio.getText(),
+                    piano.isEmpty() ? null : Integer.valueOf(piano),
+                    capienza.isEmpty() ? 0 : Integer.parseInt(capienza));
+        } catch (NumberFormatException e) {
+            Dialoghi.errore("Piano e capienza minima devono essere numeri interi");
+            return;
+        }
+        LocalDate dataFine = dataTermine.getValue();
+        LocalDate ultimaData = fasceScelte.get(fasceScelte.size() - 1).getData();
+        if (dataFine != null && !dataFine.isAfter(ultimaData)) {
+            Dialoghi.errore("La data di termine deve essere successiva al " + ultimaData); // ED3.7
+            return;
+        }
+        risultati.getChildren().clear();
+        auleScelte.clear();
+        Map<FasciaOraria, List<Aula>> libere = ricerca.auleLibere(fasceScelte, dataFine, filtro);
+        for (Map.Entry<FasciaOraria, List<Aula>> voce : libere.entrySet()) {
+            FasciaOraria fascia = voce.getKey();
+            risultati.getChildren().add(new Label(fascia.toString()));
+            if (voce.getValue().isEmpty()) {
+                risultati.getChildren().add(new Label("Nessuna aula libera")); // IU3.3
+                continue;
+            }
+            ComboBox<Aula> scelta = new ComboBox<>();
+            scelta.getItems().setAll(voce.getValue());
+            scelta.setConverter(CONVERTITORE_AULA);
+            scelta.setOnAction(e -> scegliAula(fascia, scelta.getValue()));
+            risultati.getChildren().add(scelta);
+        }
     }
 
     /** @brief Sceglie l'aula per una fascia, anche diversa da quella delle altre (FI3.3, FI3.19). */
     private void scegliAula(FasciaOraria fascia, Aula aula) {
-        throw new UnsupportedOperationException("Da implementare");
+        auleScelte.put(fascia, aula);
     }
 
     /** @brief Apre il modulo della prenotazione con fasce, aule e data di termine (UC10). */
     @FXML
     private void prenota() {
-        throw new UnsupportedOperationException("Da implementare");
+        if (fasceScelte.isEmpty() || !auleScelte.keySet().containsAll(fasceScelte)) {
+            Dialoghi.info("Scegli un'aula per ogni fascia");
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("ModuloPrenotazione.fxml"));
+            loader.setControllerFactory(tipo -> new ModuloPrenotazioneController(
+                    gestorePrenotazioni, gestoreDocenti, gestoreAule));
+            Parent vista = loader.load();
+            ModuloPrenotazioneController modulo = loader.getController();
+            modulo.precompila(new LinkedHashMap<>(auleScelte), dataTermine.getValue());
+            modulo.proponiDocente(docenteProposto);
+            Stage modale = new Stage();
+            modale.setTitle("Nuova prenotazione");
+            modale.initOwner(risultati.getScene().getWindow());
+            modale.initModality(Modality.WINDOW_MODAL); // IU2.5
+            modale.setScene(new Scene(vista));
+            modale.showAndWait();
+            if (modulo.isConfermato()) { // si ricomincia da capo
+                selezionate.clear();
+                fasceScelte.clear();
+                auleScelte.clear();
+                risultati.getChildren().clear();
+                ridisegnaSelezione();
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
     }
 }
