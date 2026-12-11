@@ -36,8 +36,8 @@ public class Docente  implements Serializable{
      */
     public Docente(String email, String nome, String cognome) {
         this.email = Controlli.richiediEmailUnisa(email);
-        this.nome = Controlli.richiediTesto(nome, "nome");
-        this.cognome = Controlli.richiediTesto(cognome, "cognome");
+        this.nome = Controlli.richiediNome(nome, "nome");
+        this.cognome = Controlli.richiediNome(cognome, "cognome");
     }
 
     /**
@@ -71,7 +71,7 @@ public class Docente  implements Serializable{
      * @throws IllegalArgumentException se il nome è vuoto
      */
     public void setNome(String nome) {
-        this.nome = Controlli.richiediTesto(nome, "nome");
+        this.nome = Controlli.richiediNome(nome, "nome");
     }
 
     /**
@@ -88,7 +88,7 @@ public class Docente  implements Serializable{
      * @throws IllegalArgumentException se il cognome è vuoto
      */
     public void setCognome(String cognome) {
-        this.cognome = Controlli.richiediTesto(cognome, "cognome");
+        this.cognome = Controlli.richiediNome(cognome, "cognome");
     }
 
     /**

@@ -78,4 +78,26 @@ public class ControlliTest {
         assertThrows(IllegalArgumentException.class,
                 () -> Controlli.richiediPresente(null, "aula"));
     }
+
+    @Test
+    public void testRichiediNomeValido() {
+        assertEquals("Nicolò", Controlli.richiediNome("Nicolò", "nome"));
+        assertEquals("De Luca", Controlli.richiediNome("  De Luca  ", "cognome"));
+        assertEquals("D'Amico", Controlli.richiediNome("D'Amico", "cognome"));
+        assertEquals("Rossi-Bianchi", Controlli.richiediNome("Rossi-Bianchi", "cognome"));
+    }
+
+    @Test
+    public void testRichiediNomeConNumeriOSimboliRifiutato() {
+        assertThrows(IllegalArgumentException.class,
+                () -> Controlli.richiediNome("13", "nome"));
+        assertThrows(IllegalArgumentException.class,
+                () -> Controlli.richiediNome("Rossi2", "cognome"));
+        assertThrows(IllegalArgumentException.class,
+                () -> Controlli.richiediNome("Mario!", "nome"));
+        assertThrows(IllegalArgumentException.class,
+                () -> Controlli.richiediNome("De  Luca", "cognome"));
+        assertThrows(IllegalArgumentException.class,
+                () -> Controlli.richiediNome("", "nome"));
+    }
 }

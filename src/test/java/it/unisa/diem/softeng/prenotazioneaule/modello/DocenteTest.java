@@ -137,4 +137,26 @@ public class DocenteTest {
         assertEquals("Rossi Paolo", lista.get(1).getNomeCompleto());
         assertEquals("Verdi Anna", lista.get(2).getNomeCompleto());
     }
+
+
+    /**
+     * @brief Verifica che nome e cognome con numeri o simboli vengano rifiutati (ED2.1).
+     */
+    @Test
+    public void testNomeOCognomeConNumeriRifiutati() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new Docente("a@unisa.it", "13", "Chiacchio"));
+        assertThrows(IllegalArgumentException.class,
+                () -> new Docente("a@unisa.it", "Mario", "Rossi2"));
+    }
+
+    /**
+     * @brief Verifica che un setter con un nome non valido sollevi eccezione
+     *        lasciando invariato il valore precedente (ED2.1).
+     */
+    @Test
+    public void testSetNomeConNumeriMantieneIlVecchio() {
+        assertThrows(IllegalArgumentException.class, () -> d.setNome("M4rio"));
+        assertEquals("Mario", d.getNome());
+    }
 }

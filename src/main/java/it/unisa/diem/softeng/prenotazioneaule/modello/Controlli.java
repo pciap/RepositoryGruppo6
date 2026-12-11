@@ -28,6 +28,23 @@ final class Controlli {
     }
 
     /**
+     * @brief Controlla che un nome o un cognome contenga solo lettere, anche accentate,
+     * con spazi, apostrofi o trattini tra una parte e l'altra (ED2.1).
+     * @param valore il testo da controllare
+     * @param campo il nome del campo, per il messaggio d'errore
+     * @return il testo senza spazi iniziali e finali
+     * @throws IllegalArgumentException se è vuoto o contiene numeri o simboli
+     */
+    static String richiediNome(String valore, String campo) {
+        String nome = richiediTesto(valore, campo);
+        if (!nome.matches("\\p{L}+([ '’-]\\p{L}+)*")) {
+            throw new IllegalArgumentException("Il campo " + campo
+                    + " può contenere solo lettere, spazi, apostrofi e trattini");
+        }
+        return nome;
+    }
+
+    /**
      * @brief controlla che il valore del campo sia sempre positivo
      */
 
