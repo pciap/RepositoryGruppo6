@@ -1,126 +1,246 @@
-/* Stile generale dell'applicazione Prenotazione Aule UNISA */
+/*
+ * SpazioDIEM - foglio di stile "Blu istituzionale" (Gruppo 6)
+ * Va in src/main/resources/it/unisa/diem/softeng/prenotazioneaule/gui/
+ * insieme a logo_unisa.png e campus.jpg; lo applica App.applicaStile(Scene).
+ *
+ * Colori: blu scuro #12355b, blu chiaro #2f80c8, oro #e8b400, sfondo #f4f6f9.
+ */
+
+/* ===================== base ===================== */
 .root {
-    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-family: "Segoe UI", "Helvetica", sans-serif;
     -fx-font-size: 13px;
     -fx-background-color: #f4f6f9;
-    -fx-text-fill: #1f2933;
+    -fx-accent: #2f80c8;
+    -fx-focus-color: #2f80c8;
+    -fx-faint-focus-color: transparent;
+    -fx-selection-bar-non-focused: #cfe0f3;
 }
 
-/* Barra superiore in FinestraPrincipale.fxml */
-.barra {
-    -fx-background-color: #003366;
-    -fx-padding: 10 16 10 16;
-    -fx-alignment: center-left;
-}
-
-.barra .label {
-    -fx-text-fill: #ffffff;
-    -fx-font-weight: bold;
-}
-
-.barra .button {
-    -fx-background-color: rgba(255, 255, 255, 0.15);
-    -fx-text-fill: #ffffff;
-    -fx-border-color: rgba(255, 255, 255, 0.4);
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
-    -fx-cursor: hand;
-}
-
-.barra .button:hover {
-    -fx-background-color: rgba(255, 255, 255, 0.28);
-}
-
-/* Titoli schermata */
-.titolo-schermata {
-    -fx-font-size: 20px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #003366;
-}
-
-/* Pulsanti standard */
+/* ===================== pulsanti ===================== */
 .button {
-    -fx-background-color: #e4e7eb;
-    -fx-text-fill: #1f2933;
-    -fx-background-radius: 5;
-    -fx-border-radius: 5;
+    -fx-background-color: white;
+    -fx-text-fill: #12355b;
+    -fx-border-color: #c9d0d9;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
     -fx-padding: 6 14 6 14;
     -fx-cursor: hand;
 }
-
 .button:hover {
-    -fx-background-color: #cbd2d9;
+    -fx-background-color: #eaf2fb;
+    -fx-border-color: #2f80c8;
 }
-
-/* Pulsanti principali (Cerca, Prenota, Conferma) */
+.button:pressed {
+    -fx-background-color: #d6e6f7;
+}
+.button:focused {
+    -fx-border-color: #2f80c8;
+}
+.button:default,
 .button.primario {
-    -fx-background-color: #00509e;
-    -fx-text-fill: #ffffff;
-    -fx-font-weight: bold;
+    -fx-background-color: #12355b;
+    -fx-text-fill: white;
+    -fx-border-color: #12355b;
 }
-
+.button:default:hover,
 .button.primario:hover {
-    -fx-background-color: #003366;
+    -fx-background-color: #1e4b7a;
+    -fx-border-color: #1e4b7a;
+}
+.button:disabled {
+    -fx-opacity: 0.45;
 }
 
-/* Pulsanti del menu principale */
-.button.voce-menu {
-    -fx-min-width: 280px;
-    -fx-pref-width: 300px;
-    -fx-padding: 12 20 12 20;
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-background-color: #ffffff;
-    -fx-text-fill: #003366;
-    -fx-border-color: #00509e;
-    -fx-border-width: 1.5;
+/* ===================== campi, tendine, calendari ===================== */
+.text-field,
+.combo-box-base {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #c9d0d9;
+    -fx-border-radius: 6;
+}
+.text-field:focused,
+.combo-box-base:focused {
+    -fx-border-color: #2f80c8;
+}
+.date-picker > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.combo-box-base > .arrow-button {
+    -fx-background-color: transparent;
+}
+
+/* ===================== tabelle e liste ===================== */
+.table-view,
+.list-view {
+    -fx-background-color: white;
+    -fx-border-color: #d5dce5;
     -fx-border-radius: 6;
     -fx-background-radius: 6;
+    -fx-control-inner-background-alt: #f7f9fc;
 }
-
-.button.voce-menu:hover {
-    -fx-background-color: #00509e;
-    -fx-text-fill: #ffffff;
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #e8eef6;
+    -fx-border-color: transparent #d5dce5 #c9d4e2 transparent;
+    -fx-size: 34;
 }
-
-/* Campi di testo e ComboBox */
-.text-field, .combo-box, .date-picker {
-    -fx-background-color: #ffffff;
-    -fx-border-color: #cbd2d9;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
-}
-
-.text-field:focused, .combo-box:focused, .date-picker:focused {
-    -fx-border-color: #00509e;
-}
-
-/* Tabelle */
-.table-view {
-    -fx-background-color: #ffffff;
-    -fx-border-color: #d9e2ec;
-    -fx-border-radius: 4;
-}
-
-.table-view .column-header-background {
-    -fx-background-color: #003366;
-}
-
 .table-view .column-header .label {
-    -fx-text-fill: #ffffff;
+    -fx-text-fill: #12355b;
     -fx-font-weight: bold;
 }
-
-/* Dialoghi (Alert) */
-.dialog-pane {
-    -fx-background-color: #f4f6f9;
+.table-row-cell {
+    -fx-cell-size: 30;
 }
 
-.dialog-pane .header-panel {
-    -fx-background-color: #003366;
-}
-
-.dialog-pane .header-panel .label {
-    -fx-text-fill: #ffffff;
+/* ===================== titoli ===================== */
+.titolo-schermata {
+    -fx-font-size: 20px;
     -fx-font-weight: bold;
+    -fx-text-fill: #12355b;
+}
+
+/* ===================== barra in alto (FinestraPrincipale) ===================== */
+.barra {
+    -fx-background-color: #12355b;
+    -fx-border-color: transparent transparent #e8b400 transparent;
+    -fx-border-width: 0 0 3 0;
+    -fx-padding: 10 16 10 16;
+    -fx-spacing: 10;
+}
+.barra .label {
+    -fx-text-fill: #c9d8ea;
+}
+.barra .barra-titolo {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+.barra .button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-border-color: rgba(255, 255, 255, 0.45);
+}
+.barra .button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-border-color: white;
+}
+.barra .button:disabled {
+    -fx-opacity: 0.35;
+}
+
+/* ===================== griglia settimanale ===================== */
+.casella {
+    -fx-background-color: white;
+    -fx-border-color: #d5dce5;
+    -fx-padding: 4;
+    -fx-font-size: 12px;
+}
+.casella:hover {
+    -fx-border-color: #2f80c8;
+}
+.casella.passata {
+    -fx-background-color: #e4e7eb;
+    -fx-text-fill: #7b8794;
+}
+.casella.occupata {
+    -fx-background-color: #fde3a1;
+}
+
+/* ===================== menu: parti comuni ===================== */
+.menu-foto {
+    -fx-background-image: url("campus.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+.titolo-app {
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #12355b;
+}
+.sottotitolo {
+    -fx-font-size: 13px;
+    -fx-text-fill: #5b6470;
+}
+.titolo-app-chiaro {
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+.sottotitolo-chiaro {
+    -fx-font-size: 14px;
+    -fx-text-fill: #dce7f3;
+}
+
+/* ===================== menu variante A: foto e scheda ===================== */
+.benvenuto {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2f80c8;
+}
+.menu-velo {
+    -fx-background-color: linear-gradient(to bottom right, rgba(18, 53, 91, 0.88), rgba(18, 53, 91, 0.55));
+    -fx-padding: 30;
+}
+.menu-scheda {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-padding: 30 44 34 44;
+    -fx-spacing: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 30, 0, 0, 8);
+}
+.voce-menu {
+    -fx-pref-width: 330;
+    -fx-font-size: 15px;
+    -fx-padding: 11 18 11 18;
+}
+
+/* ===================== menu varianti B e C: tessere ===================== */
+.menu-velo-lato {
+    -fx-background-color: linear-gradient(to bottom, rgba(18, 53, 91, 0.92), rgba(18, 53, 91, 0.70));
+    -fx-padding: 40;
+}
+.menu-velo-banner {
+    -fx-background-color: linear-gradient(to right, rgba(18, 53, 91, 0.94), rgba(18, 53, 91, 0.45));
+    -fx-padding: 24 40 24 40;
+    -fx-border-color: transparent transparent #e8b400 transparent;
+    -fx-border-width: 0 0 3 0;
+}
+.menu-voci {
+    -fx-padding: 40 50 40 50;
+    -fx-spacing: 14;
+}
+.menu-griglia {
+    -fx-padding: 28 40 32 40;
+}
+.menu-domanda {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #12355b;
+}
+.tessera {
+    -fx-alignment: center-left;
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #d5dce5 #d5dce5 #d5dce5 #12355b;
+    -fx-border-width: 1 1 1 5;
+    -fx-padding: 16 20 16 20;
+    -fx-effect: dropshadow(gaussian, rgba(18, 53, 91, 0.10), 10, 0, 0, 2);
+}
+.tessera:hover {
+    -fx-background-color: #f3f8fd;
+    -fx-border-color: #2f80c8 #2f80c8 #2f80c8 #e8b400;
+}
+.tessera-titolo {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #12355b;
+}
+.tessera-testo {
+    -fx-font-size: 12px;
+    -fx-text-fill: #5b6470;
 }
