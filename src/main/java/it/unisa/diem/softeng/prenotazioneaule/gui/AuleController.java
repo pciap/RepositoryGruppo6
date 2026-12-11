@@ -77,9 +77,6 @@ public class AuleController implements Aggiornabile {
     }
 
     /**
-     * @brief Applica i criteri di ricerca inseriti (FI1.5).
-     */
-    /**
      * @brief Svuota i criteri di ricerca e mostra di nuovo tutte le aule (FI1.4).
      */
     @FXML
@@ -91,6 +88,9 @@ public class AuleController implements Aggiornabile {
         aggiorna();
     }
 
+    /**
+     * @brief Applica i criteri di ricerca inseriti (FI1.5).
+     */
     @FXML
     private void cerca() {
         try {
@@ -176,7 +176,9 @@ public class AuleController implements Aggiornabile {
             modale.setTitle(aula == null ? "Nuova aula" : "Modifica aula");
             modale.initOwner(tabella.getScene().getWindow());
             modale.initModality(Modality.WINDOW_MODAL);
-            modale.setScene(new Scene(vista));
+            Scene scena = new Scene(vista);
+            App.applicaStile(scena);
+            modale.setScene(scena);
             modale.showAndWait();
             aggiorna();
         } catch (IOException e) {

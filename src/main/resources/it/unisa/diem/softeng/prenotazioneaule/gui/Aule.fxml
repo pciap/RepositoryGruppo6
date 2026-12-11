@@ -20,7 +20,7 @@
                   <TextField fx:id="campoEdificio" promptText="Edificio" />
                   <TextField fx:id="campoPiano" prefWidth="80.0" promptText="Piano" />
                   <TextField fx:id="campoCapienza" maxWidth="130.0" promptText="Capienza" />
-                  <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#cerca" text="Cerca" />
+                  <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#cerca" styleClass="primario" text="Cerca" />
                   <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#mostraTutte" text="Visualizza tutte" />
                </children>
             </HBox>

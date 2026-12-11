@@ -190,7 +190,9 @@ public class ModuloPrenotazioneController {
             Stage modale = new Stage();
             modale.initOwner(messaggio.getScene().getWindow());
             modale.initModality(Modality.WINDOW_MODAL);
-            modale.setScene(new Scene(vista));
+            Scene scena = new Scene(vista);
+            App.applicaStile(scena);
+            modale.setScene(scena);
             modale.showAndWait();
 
             if (modulo.getDocente() != null) {

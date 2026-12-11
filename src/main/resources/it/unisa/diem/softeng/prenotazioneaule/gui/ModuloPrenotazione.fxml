@@ -55,7 +55,7 @@
               visible="false" prefHeight="100"/>
 
     <HBox spacing="10" alignment="CENTER_RIGHT">
-        <Button text="Conferma" onAction="#conferma"/>
+        <Button text="Conferma" onAction="#conferma" styleClass="primario"/>
         <Button text="Annulla" onAction="#annulla"/>
     </HBox>
 

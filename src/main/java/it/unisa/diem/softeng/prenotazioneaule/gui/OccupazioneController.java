@@ -244,7 +244,9 @@ public class OccupazioneController implements Aggiornabile {
             Stage modale = new Stage();
             modale.initOwner(contenitoreGriglia.getScene().getWindow());
             modale.initModality(Modality.WINDOW_MODAL);
-            modale.setScene(new Scene(vista));
+            Scene scena = new Scene(vista);
+            App.applicaStile(scena);
+            modale.setScene(scena);
             modale.showAndWait();
         } catch (IOException e) {
             throw new IllegalStateException("Modulo di prenotazione non trovato", e);

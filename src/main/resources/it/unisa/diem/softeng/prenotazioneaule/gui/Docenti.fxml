@@ -27,7 +27,9 @@
                         <TextField fx:id="campoRicerca"
                                    promptText="Cognome o e-mail"/>
                         <Button mnemonicParsing="false"
-                                onAction="#cerca" text="Cerca"/>
+                                onAction="#cerca" styleClass="primario" text="Cerca"/>
+                        <Button mnemonicParsing="false"
+                                onAction="#mostraTutti" text="Visualizza tutti"/>
                     </children>
                 </HBox>
 
