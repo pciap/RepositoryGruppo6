@@ -25,7 +25,7 @@ public class Dialoghi {
     private Dialoghi() {
     }
 
-    private static Alert stile(Alert alert) {
+    static Alert stile(Alert alert) {
         alert.setTitle("SpazioDIEM");
         alert.setHeaderText(null);
         URL css = Dialoghi.class.getResource("stile.css");

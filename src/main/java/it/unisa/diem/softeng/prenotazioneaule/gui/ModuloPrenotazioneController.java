@@ -281,11 +281,11 @@ public class ModuloPrenotazioneController {
         ButtonType soloQuesta = new ButtonType("Solo questa");
         ButtonType piuGiorni = new ButtonType("Più giorni della serie");
 
-        Optional<ButtonType> scelta = new Alert(
+        Optional<ButtonType> scelta = Dialoghi.stile(new Alert(
                 Alert.AlertType.CONFIRMATION,
                 "La prenotazione fa parte di una serie.",
                 soloQuesta, piuGiorni,
-                ButtonType.CANCEL).showAndWait();
+                ButtonType.CANCEL)).showAndWait();
 
         if (scelta.isPresent() && scelta.get() == soloQuesta) {
             gestorePrenotazioni.modifica(daModificare, nuova);
@@ -305,7 +305,7 @@ public class ModuloPrenotazioneController {
 
         elenco.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 
-        Alert finestra = new Alert(Alert.AlertType.CONFIRMATION);
+        Alert finestra = Dialoghi.stile(new Alert(Alert.AlertType.CONFIRMATION));
         finestra.setHeaderText("Scegli i giorni da modificare (Ctrl+clic)");
         finestra.getDialogPane().setContent(elenco);
 

@@ -193,8 +193,8 @@ public class OccupazioneController implements Aggiornabile {
         }
         ButtonType modifica = new ButtonType("Modifica");
         ButtonType cancella = new ButtonType("Cancella");
-        Optional<ButtonType> scelta = new Alert(Alert.AlertType.CONFIRMATION, p.toString(),
-                modifica, cancella, ButtonType.CANCEL).showAndWait();
+        Optional<ButtonType> scelta = Dialoghi.stile(new Alert(Alert.AlertType.CONFIRMATION, p.toString(),
+                modifica, cancella, ButtonType.CANCEL)).showAndWait();
         if (scelta.isPresent() && scelta.get() == modifica) {
             apriModulo(p);                                                  // UC14
         } else if (scelta.isPresent() && scelta.get() == cancella) {
@@ -218,9 +218,9 @@ public class OccupazioneController implements Aggiornabile {
         }
         ButtonType soloQuesta = new ButtonType("Solo questa");
         ButtonType daQui = new ButtonType("Da questa data in poi");
-        Optional<ButtonType> scelta = new Alert(Alert.AlertType.CONFIRMATION,
+        Optional<ButtonType> scelta = Dialoghi.stile(new Alert(Alert.AlertType.CONFIRMATION,
                 "La prenotazione fa parte di una serie.", soloQuesta, daQui,
-                ButtonType.CANCEL).showAndWait();
+                ButtonType.CANCEL)).showAndWait();
         if (scelta.isPresent() && scelta.get() == soloQuesta) {
             gestorePrenotazioni.cancella(p);
         } else if (scelta.isPresent() && scelta.get() == daQui) {
