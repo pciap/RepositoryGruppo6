@@ -28,6 +28,8 @@
                                    promptText="Cognome o e-mail"/>
                         <Button mnemonicParsing="false"
                                 onAction="#cerca" text="Cerca"/>
+                        <Button mnemonicParsing="false"
+                                onAction="#mostraTutti" text="Visualizza tutti"/>
                     </children>
                 </HBox>
 

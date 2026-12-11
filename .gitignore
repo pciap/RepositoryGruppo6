@@ -11,3 +11,9 @@ nbproject/private/
 .DS_Store
 Thumbs.db
 /nbproject/
+
+# eseguibile creato con javapackager
+dist/
+
+# documentazione HTML generata da Doxygen (si rigenera con doxygen Doxyfile)
+docs/doxygen/

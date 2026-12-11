@@ -72,6 +72,15 @@ public class DocentiController implements Aggiornabile {
     }
 
     /**
+     * @brief Svuota la ricerca e mostra di nuovo tutti i docenti (FI2.4).
+     */
+    @FXML
+    private void mostraTutti() {
+        campoRicerca.clear();
+        aggiorna();
+    }
+
+    /**
      * @brief Apre il modulo per un nuovo docente (UC5).
      */
     @FXML
