@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -191,7 +192,7 @@ public class NuovaPrenotazioneController {
         LocalDate dataFine = dataTermine.getValue();
         LocalDate ultimaData = fasceScelte.get(fasceScelte.size() - 1).getData();
         if (dataFine != null && !dataFine.isAfter(ultimaData)) {
-            Dialoghi.errore("La data di termine deve essere successiva al " + ultimaData); // ED3.7
+            Dialoghi.errore("La data di termine deve essere successiva al " + ultimaData.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))); // ED3.7
             return;
         }
         risultati.getChildren().clear();
