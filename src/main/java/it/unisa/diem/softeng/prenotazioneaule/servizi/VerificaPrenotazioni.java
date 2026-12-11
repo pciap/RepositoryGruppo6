@@ -68,7 +68,7 @@ public class VerificaPrenotazioni {
         }
 
         if (!conflitti.isEmpty()) {
-            throw new ConflittoException("La prenotazione si sovrappone ad altre" + conflitti.size(), conflitti);
+            throw new ConflittoException("Conflitti con le prenotazioni esistenti: " + conflitti.size(), conflitti);
         }
     }
 }
