@@ -23,13 +23,13 @@
                   <TextField fx:id="campoCapienza" prefWidth="110.0" promptText="Capienza min." />
                   <CheckBox fx:id="ricorrente" mnemonicParsing="false" onAction="#ricorrenteCambiato" text="Ricorrente" />
                   <DatePicker fx:id="dataTermine" disable="true" promptText="Termine ricorrenza" />
-                  <Button mnemonicParsing="false" onAction="#cerca" text="Cerca" />
+                  <Button mnemonicParsing="false" onAction="#cerca" styleClass="primario" text="Cerca" />
                </children>
             </HBox>
             <HBox alignment="CENTER_LEFT" spacing="8.0">
                <children>
-                  <Button mnemonicParsing="false" onAction="#settimanaPrecedente" text="&lt;&lt;" />
-                  <Button mnemonicParsing="false" onAction="#settimanaSuccessiva" text="&gt;&gt;" />
+                  <Button mnemonicParsing="false" onAction="#settimanaPrecedente" text="«" />
+                  <Button mnemonicParsing="false" onAction="#settimanaSuccessiva" text="»" />
                </children>
             </HBox>
             <HBox spacing="12.0" VBox.vgrow="ALWAYS">
@@ -44,7 +44,7 @@
             </HBox>
             <HBox alignment="CENTER_RIGHT">
                <children>
-                  <Button mnemonicParsing="false" onAction="#prenota" text="Prenota" />
+                  <Button mnemonicParsing="false" onAction="#prenota" styleClass="primario" text="Prenota" />
                </children>
             </HBox>
          </children>

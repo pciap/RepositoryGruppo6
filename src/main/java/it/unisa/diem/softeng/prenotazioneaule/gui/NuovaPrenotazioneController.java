@@ -147,7 +147,6 @@ public class NuovaPrenotazioneController {
         }
     }
 
-    /** @brief Cerca le aule libere per ogni fascia scelta, con data di termine e filtri (FI3.1, FI3.2). */
     /**
      * @brief Casella "Ricorrente": il calendario del termine si usa solo per le prenotazioni
      * ricorrenti (FI3.5, ED3.7); togliendo la spunta il termine si cancella.
@@ -167,6 +166,7 @@ public class NuovaPrenotazioneController {
         auleScelte.clear();
     }
 
+    /** @brief Cerca le aule libere per ogni fascia scelta, con data di termine e filtri (FI3.1, FI3.2). */
     @FXML
     private void cerca() {
         if (fasceScelte.isEmpty()) {
@@ -236,7 +236,9 @@ public class NuovaPrenotazioneController {
             modale.setTitle("Nuova prenotazione");
             modale.initOwner(risultati.getScene().getWindow());
             modale.initModality(Modality.WINDOW_MODAL); // IU2.5
-            modale.setScene(new Scene(vista));
+            Scene scena = new Scene(vista);
+            App.applicaStile(scena);
+            modale.setScene(scena);
             modale.showAndWait();
             if (modulo.isConfermato()) { // si ricomincia da capo
                 selezionate.clear();

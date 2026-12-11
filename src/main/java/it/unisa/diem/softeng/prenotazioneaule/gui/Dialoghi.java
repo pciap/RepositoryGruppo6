@@ -5,6 +5,7 @@
  */
 package it.unisa.diem.softeng.prenotazioneaule.gui;
 
+import java.net.URL;
 import java.util.Optional;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -24,25 +25,35 @@ public class Dialoghi {
     private Dialoghi() {
     }
 
+    private static Alert stile(Alert alert) {
+        URL css = Dialoghi.class.getResource("stile.css");
+        if (css != null) {
+            alert.getDialogPane().getStylesheets().add(css.toExternalForm());
+        }
+        return alert;
+    }
+
     /** @brief Mostra un errore con il campo e la regola violata (IU3.1). */
     public static void errore(String messaggio) {
-        new Alert(Alert.AlertType.ERROR, messaggio).showAndWait();
+        stile(new Alert(Alert.AlertType.ERROR, messaggio)).showAndWait();
     }
 
     /** @brief Mostra un messaggio informativo. */
     public static void info(String messaggio) {
-        new Alert(Alert.AlertType.INFORMATION, messaggio).showAndWait();
+        stile(new Alert(Alert.AlertType.INFORMATION, messaggio)).showAndWait();
     }
 
     /** @brief Chiede conferma prima di un'azione; true se l'operatore preme OK (IU3.2). */
     public static boolean conferma(String messaggio) {
-        Optional<ButtonType> scelta = new Alert(Alert.AlertType.CONFIRMATION, messaggio).showAndWait();
+        Optional<ButtonType> scelta = stile(new Alert(Alert.AlertType.CONFIRMATION, messaggio)).showAndWait();
         return scelta.isPresent() && scelta.get() == ButtonType.OK;
     }
 
     /** @brief Alla chiusura chiede se salvare: Salva, Non Salvare o Annulla (FI4.3). */
     public static Optional<ButtonType> chiediSalvataggio() {
-      Alert alert=  new Alert(AlertType.CONFIRMATION, "Ci sono modifiche non salvate. Vuoi salvarle prima di uscire?", SALVA, NON_SALVARE, ButtonType.CANCEL);
+        Alert alert = stile(new Alert(AlertType.CONFIRMATION,
+                "Ci sono modifiche non salvate. Vuoi salvarle prima di uscire?",
+                SALVA, NON_SALVARE, ButtonType.CANCEL));
         return alert.showAndWait();
     }
     

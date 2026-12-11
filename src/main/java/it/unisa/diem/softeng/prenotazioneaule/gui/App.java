@@ -11,6 +11,7 @@ import it.unisa.diem.softeng.prenotazioneaule.servizi.GestorePrenotazioni;
 import it.unisa.diem.softeng.prenotazioneaule.servizi.RicercaDisponibilita;
 import it.unisa.diem.softeng.prenotazioneaule.servizi.VerificaPrenotazioni;
 import java.io.IOException;
+import java.net.URL;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Clock;
@@ -32,6 +33,17 @@ public class App extends Application {
 
         launch(args);
 
+    }
+
+    /**
+     * @brief Applica il foglio di stile dell'applicazione alla scena data.
+     * @param scena la scena su cui caricare stile.css
+     */
+    public static void applicaStile(Scene scena) {
+        URL css = App.class.getResource("stile.css");
+        if (css != null) {
+            scena.getStylesheets().add(css.toExternalForm());
+        }
     }
 
     @Override
@@ -66,7 +78,9 @@ public class App extends Application {
                 gestoreArchivio, gestoreAule, gestoreDocenti, gestorePrenotazioni, ricerca));
         Parent radice = loader.load();
         FinestraPrincipaleController controller = loader.getController();
-        finestra.setScene(new Scene(radice, 1000, 700));
+        Scene scena = new Scene(radice, 1000, 700);
+        applicaStile(scena);
+        finestra.setScene(scena);
         finestra.setTitle("App Prenotazioni Aule");
         finestra.setOnCloseRequest(controller::confermaChiusura);   // FI4.3
         finestra.show();

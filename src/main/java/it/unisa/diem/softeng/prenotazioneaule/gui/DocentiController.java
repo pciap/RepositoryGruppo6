@@ -64,20 +64,20 @@ public class DocentiController implements Aggiornabile {
     }
 
     /**
-     * @brief Cerca per cognome o e-mail (FI2.5).
-     */
-    @FXML
-    private void cerca() {
-        docenti.setAll(gestoreDocenti.cerca(campoRicerca.getText()));
-    }
-
-    /**
-     * @brief Svuota la ricerca e mostra di nuovo tutti i docenti (FI2.4).
+     * @brief Svuota il campo di ricerca e mostra di nuovo tutti i docenti (FI2.4).
      */
     @FXML
     private void mostraTutti() {
         campoRicerca.clear();
         aggiorna();
+    }
+
+    /**
+     * @brief Cerca per cognome o e-mail (FI2.5).
+     */
+    @FXML
+    private void cerca() {
+        docenti.setAll(gestoreDocenti.cerca(campoRicerca.getText()));
     }
 
     /**
@@ -150,7 +150,9 @@ public class DocentiController implements Aggiornabile {
             modale.setTitle(docente == null ? "Nuovo docente" : "Modifica docente");
             modale.initOwner(tabella.getScene().getWindow());
             modale.initModality(Modality.WINDOW_MODAL);
-            modale.setScene(new Scene(vista));
+            Scene scena = new Scene(vista);
+            App.applicaStile(scena);
+            modale.setScene(scena);
             modale.showAndWait();
             aggiorna();
         } catch (IOException e) {

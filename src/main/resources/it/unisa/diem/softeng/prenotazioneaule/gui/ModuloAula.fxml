@@ -38,7 +38,7 @@
       <HBox alignment="CENTER_RIGHT" spacing="8.0">
          <children>
             <Button cancelButton="true" mnemonicParsing="false" onAction="#annulla" text="Annulla" />
-            <Button defaultButton="true" mnemonicParsing="false" onAction="#conferma" text="Conferma" />
+            <Button defaultButton="true" mnemonicParsing="false" onAction="#conferma" styleClass="primario" text="Conferma" />
          </children>
       </HBox>
    </children>

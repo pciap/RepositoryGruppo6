@@ -34,7 +34,7 @@
         <HBox spacing="8.0">
             <children>
                 <Button text="Conferma"
-                        onAction="#conferma"/>
+                        onAction="#conferma" styleClass="primario"/>
                 <Button text="Annulla"
                         onAction="#annulla"/>
             </children>
