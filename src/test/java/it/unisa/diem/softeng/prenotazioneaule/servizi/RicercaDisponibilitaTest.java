@@ -11,6 +11,7 @@ import it.unisa.diem.softeng.prenotazioneaule.modello.Docente;
 import it.unisa.diem.softeng.prenotazioneaule.modello.FasciaOraria;
 import it.unisa.diem.softeng.prenotazioneaule.modello.Prenotazione;
 import it.unisa.diem.softeng.prenotazioneaule.modello.TipoAttivita;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -119,6 +120,39 @@ public class RicercaDisponibilitaTest {
         assertEquals(Arrays.asList(lunedi, martedi), new ArrayList<>(libere.keySet()));
         assertEquals(Arrays.asList(p3, p4), libere.get(lunedi));
         assertEquals(Collections.singletonList(p3), libere.get(martedi));
+    }
+
+/**
+     * @brief NF9: con 100 aule e 10.000 prenotazioni, due fasce ripetute per 20 settimane,
+     * la ricerca delle aule libere risponde entro 1 secondo.
+     */
+    @Test
+    public void testPrestazioniNF9() {
+        Archivio grande = new Archivio();
+        List<Aula> tutte = new ArrayList<>();
+        for (int i = 1; i <= 100; i++) {
+            Aula a = new Aula("A" + i, "Aula " + i, "E", i % 4, 50 + i);
+            grande.aggiungiAula(a);
+            tutte.add(a);
+        }
+        grande.aggiungiDocente(rossi);
+        LocalDate lunedi = LocalDate.of(2027, 3, 1);
+        List<Prenotazione> molte = new ArrayList<>();
+        for (int k = 0; k < 10000; k++) {
+            LocalDate giorno = lunedi.plusWeeks(k / 500).plusDays((k / 100) % 5);
+            LocalTime inizio = LocalTime.of(8 + k % 10, 30);
+            FasciaOraria f = new FasciaOraria(giorno, inizio, inizio.plusHours(1));
+            molte.add(new Prenotazione(tutte.get((k / 10) % 100), rossi, TipoAttivita.LEZIONE,
+                    "Corso", f, null));
+        }
+        grande.aggiungiPrenotazioni(molte);
+        RicercaDisponibilita veloce = new RicercaDisponibilita(grande);
+        List<FasciaOraria> fasce = Arrays.asList(
+                new FasciaOraria(lunedi, LocalTime.of(9, 30), LocalTime.of(11, 30)),
+                new FasciaOraria(lunedi.plusDays(2), LocalTime.of(14, 30), LocalTime.of(16, 30)));
+
+        assertTimeout(Duration.ofSeconds(1),
+                () -> veloce.auleLibere(fasce, lunedi.plusWeeks(19), FiltroAule.NESSUNO));
     }
 
 }
