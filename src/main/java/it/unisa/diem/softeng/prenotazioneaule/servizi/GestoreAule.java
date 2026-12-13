@@ -13,7 +13,10 @@ import java.util.stream.Collectors;
 public class GestoreAule {
 
     private final Archivio archivio;
-
+/**
+ * @brief Crea il gestore delle aule associato all'archivio dato.
+ * @param archivio l'archivio su cui operare
+ */
     public GestoreAule(Archivio archivio) {
         this.archivio = archivio;
     }

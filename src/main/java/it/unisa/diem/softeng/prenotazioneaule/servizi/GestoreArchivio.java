@@ -19,7 +19,12 @@ public class GestoreArchivio {
     private Archivio archivio;
     private LocalDateTime ultimoSalvataggio;
     private boolean partitoDaIniziale;
-
+/**
+ * @brief Crea il gestore dell'archivio con i supporti di persistenza e l'orologio indicati.
+ * @param file supporto di salvataggio e caricamento su file
+ * @param iniziale sorgente dell'archivio iniziale usato al primo avvio
+ * @param orologio orologio usato per registrare l'ora dell'ultimo salvataggio
+ */
     public GestoreArchivio(ArchivioPersistente file, FonteArchivio iniziale, Clock orologio) {
         this.file = file;
         this.iniziale = iniziale;

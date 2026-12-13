@@ -5,7 +5,10 @@ package it.unisa.diem.softeng.prenotazioneaule.servizi;
 public class OperazioneNonValidaException extends Exception {
 
     private static final long serialVersionUID = 1L;
-
+/**
+ * @brief Crea l'eccezione con il messaggio che descrive la regola violata.
+ * @param messaggio descrizione dell'errore
+ */
     public OperazioneNonValidaException(String messaggio) {
         super(messaggio);
     }

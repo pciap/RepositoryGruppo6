@@ -7,8 +7,14 @@ package it.unisa.diem.softeng.prenotazioneaule.modello;
  * essere effettuate prenotazioni, realizza requisito ED3.3
  */
 public enum TipoAttivita {
-
-    LEZIONE("Lezione"), ESAME("Esame"), SEMINARIO("Seminario"), ALTRO("Altro");
+/** @brief Attività di lezione. */
+    LEZIONE("Lezione"), 
+/** @brief Attività di esame. */
+ESAME("Esame"), 
+/** @brief Attività di seminario. */
+SEMINARIO("Seminario"), 
+/** @brief Altro tipo di attività. */
+ALTRO("Altro");
     private final String etichetta;
 
     /**

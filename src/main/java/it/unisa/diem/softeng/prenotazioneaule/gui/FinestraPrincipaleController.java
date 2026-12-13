@@ -52,7 +52,14 @@ public class FinestraPrincipaleController implements Initializable {
     private final GestoreDocenti gestoreDocenti;
     private final GestorePrenotazioni gestorePrenotazioni;
     private final RicercaDisponibilita ricerca;
-
+/**
+ * @brief Crea il controller della finestra principale con i servizi dell'applicazione.
+ * @param gestoreArchivio servizio per il salvataggio e il caricamento dell'archivio
+ * @param gestoreAule servizio per la gestione delle aule
+ * @param gestoreDocenti servizio per la gestione dei docenti
+ * @param gestorePrenotazioni servizio per la gestione delle prenotazioni
+ * @param ricerca servizio per la ricerca delle disponibilità e dell'occupazione
+ */
     public FinestraPrincipaleController(GestoreArchivio gestoreArchivio, GestoreAule gestoreAule, GestoreDocenti gestoreDocenti, GestorePrenotazioni gestorePrenotazioni, RicercaDisponibilita ricerca) {
         this.gestoreArchivio = gestoreArchivio;
         this.gestoreAule = gestoreAule;
@@ -94,7 +101,9 @@ public class FinestraPrincipaleController implements Initializable {
             ultimoSalvataggio.setText("Salvato alle " + ora.get().format(ORA));
         }
     }
-
+/**
+ * @brief Mostra la schermata del menu principale.
+ */
     public void mostraMenu() {
         apri("Menu.fxml");
     }

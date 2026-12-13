@@ -17,7 +17,11 @@ public class VerificaPrenotazioni {
 
     private final Archivio archivio;
     private final Clock orologio;
-
+/**
+ * @brief Crea il verificatore di prenotazioni con l'archivio e l'orologio indicati.
+ * @param archivio l'archivio contenente le prenotazioni esistenti
+ * @param orologio orologio usato per controllare che la fascia non sia già passata
+ */
     public VerificaPrenotazioni(Archivio archivio, Clock orologio) {
         this.archivio = archivio;
         this.orologio = orologio;

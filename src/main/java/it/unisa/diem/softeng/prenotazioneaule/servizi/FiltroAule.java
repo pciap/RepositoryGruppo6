@@ -12,7 +12,13 @@ public class FiltroAule {
     private final String edificio;
     private final Integer piano;
     private final int capienzaMinima;
-
+/**
+ * @brief Crea un filtro per la ricerca delle aule con i criteri specificati.
+ * @param testo testo da cercare nel nome o nel codice dell'aula (opzionale)
+ * @param edificio edificio richiesto (opzionale)
+ * @param piano piano richiesto (opzionale)
+ * @param capienzaMinima numero minimo di posti richiesto
+ */
     public FiltroAule(String testo, String edificio, Integer piano, int capienzaMinima) {
         this.testo = testo;
         this.edificio = edificio;

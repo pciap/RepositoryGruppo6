@@ -67,7 +67,13 @@ public class NuovaPrenotazioneController {
     private final List<FasciaOraria> fasceScelte = new ArrayList<>();
     private final Map<FasciaOraria, Aula> auleScelte = new LinkedHashMap<>();
     private Docente docenteProposto;
-
+/**
+ * @brief Crea il controller della schermata di ricerca aule libere e nuova prenotazione.
+ * @param ricerca servizio per cercare le aule libere
+ * @param gestorePrenotazioni servizio per registrare le nuove prenotazioni
+ * @param gestoreDocenti servizio per gestire i docenti dal modulo di prenotazione
+ * @param gestoreAule servizio per ottenere le aule disponibili
+ */
     public NuovaPrenotazioneController(RicercaDisponibilita ricerca, GestorePrenotazioni gestorePrenotazioni,
             GestoreDocenti gestoreDocenti, GestoreAule gestoreAule) {
         this.ricerca = ricerca;

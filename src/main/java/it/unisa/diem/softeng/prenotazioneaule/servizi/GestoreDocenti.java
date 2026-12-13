@@ -31,7 +31,7 @@ public class GestoreDocenti {
 
     /**
      * @brief Inserisce un nuovo docente (FI2.1).
-     * @param email e-mail istituzionale @unisa.it
+     * @param email e-mail istituzionale \@unisa.it
      * @param nome nome del docente, non vuoto
      * @param cognome cognome del docente, non vuoto
      * @return il docente appena inserito
@@ -61,7 +61,7 @@ public class GestoreDocenti {
      * Prima si controlla tutto e solo dopo si cambia qualcosa: se un controllo
      * fallisce, il docente resta com'era.
      * @param docente il docente da modificare
-     * @param email la nuova e-mail @unisa.it
+     * @param email la nuova e-mail \@unisa.it
      * @param nome il nuovo nome, non vuoto
      * @param cognome il nuovo cognome, non vuoto
      * @throws OperazioneNonValidaException se un dato non è valido o se l'e-mail

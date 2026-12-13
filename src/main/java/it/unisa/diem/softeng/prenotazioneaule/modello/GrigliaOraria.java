@@ -14,9 +14,14 @@ import java.util.List;
  * @author anton
  */
 public final class GrigliaOraria {
-
+/**
+ * @brief Ora di apertura della griglia oraria (8:30).
+ */
     public static final LocalTime ORA_APERTURA = LocalTime.of(8, 30);
-    public static final LocalTime ORA_CHIUSURA = LocalTime.of(18, 30);
+    /**
+ * @brief Ora di chiusura della griglia oraria (18:30).
+ */
+public static final LocalTime ORA_CHIUSURA = LocalTime.of(18, 30);
 
     /**
      * @brief Passo tra due orari consecutivi della griglia (ED3.5).

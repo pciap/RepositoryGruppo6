@@ -87,7 +87,12 @@ public class ModuloPrenotazioneController {
             return null;
         }
     };
-
+/**
+ * @brief Crea il controller del modulo di inserimento e modifica prenotazione.
+ * @param gestorePrenotazioni servizio per inserire o modificare le prenotazioni
+ * @param gestoreDocenti servizio per gestire l'elenco dei docenti
+ * @param gestoreAule servizio per gestire l'elenco delle aule
+ */
     public ModuloPrenotazioneController(GestorePrenotazioni gestorePrenotazioni, GestoreDocenti gestoreDocenti,
             GestoreAule gestoreAule) {
         this.gestorePrenotazioni = gestorePrenotazioni;
@@ -163,13 +168,19 @@ public class ModuloPrenotazioneController {
         campiModifica.setVisible(true);
         campiModifica.setManaged(true);
     }
-
+/**
+ * @brief Preseleziona il docente indicato nel modulo della prenotazione.
+ * @param docente il docente da proporre
+ */
     public void proponiDocente(Docente docente) {
         if (docente != null) {
             sceltaDocente.setValue(docente);
         }
     }
-
+/**
+ * @brief Indica se l'operatore ha confermato il modulo della prenotazione.
+ * @return true se l'operazione è stata confermata, false se è stata annullata
+ */
     public boolean isConfermato() {
         return confermato;
     }

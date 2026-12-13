@@ -18,6 +18,9 @@ public class Docente  implements Serializable{
      * @brief Ordina i docenti per cognome e, a parità di cognome, per nome (FI2.4), senza distinguere maiuscole e minuscole.
      */
     private static final long serialVersionUID = 1L;
+/**
+ * @brief Comparatore che ordina i docenti per cognome e, a parità di cognome, per nome.
+ */
     public static final Comparator<Docente> ORDINE_ALFABETICO
             = Comparator.comparing(Docente::getCognome, String.CASE_INSENSITIVE_ORDER)
                     .thenComparing(Docente::getNome, String.CASE_INSENSITIVE_ORDER);
@@ -28,7 +31,7 @@ public class Docente  implements Serializable{
 
     /**
      * @brief Crea un docente.
-     * @param email e-mail istituzionale @unisa.it
+     * @param email e-mail istituzionale \@unisa.it
      * @param nome del docente, non vuoto
      * @param cognome del docente, non vuoto
      * @throws IllegalArgumentException se un dato non è valido
@@ -50,7 +53,7 @@ public class Docente  implements Serializable{
 
     /**
      * @brief Modifica l'e-mail del docente (UC6).
-     * @param email nuova e-mail istituzionale @unisa.it
+     * @param email nuova e-mail istituzionale \@unisa.it
      * @throws IllegalArgumentException se l'e-mail non è valida; in tal caso resta quella di prima
      */
     public void setEmail(String email) {
