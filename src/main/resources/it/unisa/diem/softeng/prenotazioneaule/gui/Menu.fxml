@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<!-- Menu di SpazioDIEM (variante A): foto del campus a tutto schermo, velo blu e scheda bianca con il benvenuto -->
+<StackPane styleClass="menu-foto" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.softeng.prenotazioneaule.gui.MenuController">
+   <children>
+      <StackPane styleClass="menu-velo">
+         <children>
+            <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" styleClass="menu-scheda">
+               <children>
+                  <ImageView fitHeight="96.0" fitWidth="96.0" preserveRatio="true">
+                     <image>
+                        <Image url="@logo_unisa.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="benvenuto" text="Benvenuto!" />
+                  <Label styleClass="titolo-app" text="SpazioDIEM" />
+                  <Label styleClass="sottotitolo" text="Prenotazione aule · DIEM · Università degli Studi di Salerno" />
+                  <Button mnemonicParsing="false" onAction="#apriOccupazione" styleClass="voce-menu" text="Visualizza occupazione aule">
+                     <VBox.margin>
+                        <Insets top="14.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button mnemonicParsing="false" onAction="#apriNuovaPrenotazione" styleClass="voce-menu" text="Nuova prenotazione" />
+                  <Button mnemonicParsing="false" onAction="#apriAule" styleClass="voce-menu" text="Gestisci aule" />
+                  <Button mnemonicParsing="false" onAction="#apriDocenti" styleClass="voce-menu" text="Gestisci docenti" />
+               </children>
+            </VBox>
+         </children>
+      </StackPane>
+   </children>
+</StackPane>
