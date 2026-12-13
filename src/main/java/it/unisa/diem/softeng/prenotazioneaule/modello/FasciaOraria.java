@@ -96,17 +96,17 @@ public final class FasciaOraria implements Serializable {
 
     @Override
     /**
- * @brief Calcola il codice hash della fascia oraria.
- * @return il codice hash calcolato su data, ora di inizio e ora di fine
- */
-public int hashCode() {
+     * @brief Calcola il codice hash della fascia oraria.
+     * @return il codice hash calcolato su data, ora di inizio e ora di fine
+     */
+    public int hashCode() {
         return Objects.hash(data, inizio, fine);
     }
-/**
- * @brief Confronta questa fascia oraria con un altro oggetto.
- * @param obj l'oggetto da confrontare
- * @return true se è una fascia oraria con stessa data, inizio e fine, false altrimenti
- */
+    /**
+     * @brief Confronta questa fascia oraria con un altro oggetto.
+     * @param obj l'oggetto da confrontare
+     * @return true se è una fascia oraria con stessa data, inizio e fine, false altrimenti
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -120,10 +120,10 @@ public int hashCode() {
                 && Objects.equals(this.inizio, other.inizio)
                 && Objects.equals(this.fine, other.fine);
     }
-/**
- * @brief Restituisce la rappresentazione testuale della fascia oraria.
- * @return la stringa con data e intervallo orario
- */
+    /**
+     * @brief Restituisce la rappresentazione testuale della fascia oraria.
+     * @return la stringa con data e intervallo orario
+     */
     @Override
     public String toString() {
         return data.format(FORMATO_DATA) + " " + inizio + "-" + fine;

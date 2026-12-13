@@ -8,9 +8,9 @@ import java.util.Arrays;
 import java.util.Collections;
 
 public class ArchivioTest {
-private final Aula aula1 = new Aula("A1", "Aula 1", "Edificio A", 0, 50);
-private final Aula aula2 = new Aula("A2", "Aula 2", "Edificio A", 1, 80);
-private final Docente docente = new Docente("mario.rossi@unisa.it", "Mario", "Rossi");
+    private final Aula aula1 = new Aula("A1", "Aula 1", "Edificio A", 0, 50);
+    private final Aula aula2 = new Aula("A2", "Aula 2", "Edificio A", 1, 80);
+    private final Docente docente = new Docente("mario.rossi@unisa.it", "Mario", "Rossi");
 
     @Test
     public void testArchivioInizialmenteVuoto() {
@@ -120,112 +120,112 @@ private final Docente docente = new Docente("mario.rossi@unisa.it", "Mario", "Ro
 
         assertFalse(archivio.isModificato());
     }
-    
+
     @Test
-public void testGetPrenotazioniNonModificabile() {
-    Archivio archivio = new Archivio();
+    public void testGetPrenotazioniNonModificabile() {
+        Archivio archivio = new Archivio();
 
-    assertTrue(archivio.getPrenotazioni().isEmpty());
+        assertTrue(archivio.getPrenotazioni().isEmpty());
 
-    assertThrows(
-            UnsupportedOperationException.class,
-            () -> archivio.getPrenotazioni().clear()
-    );
-}
+        assertThrows(
+                UnsupportedOperationException.class,
+                () -> archivio.getPrenotazioni().clear()
+        );
+    }
 
-@Test
-public void testPrenotazioniConArchivioVuoto() {
-    Archivio archivio = new Archivio();
+    @Test
+    public void testPrenotazioniConArchivioVuoto() {
+        Archivio archivio = new Archivio();
 
-    assertTrue(archivio.prenotazioniCon(p -> true).isEmpty());
-}
+        assertTrue(archivio.prenotazioniCon(p -> true).isEmpty());
+    }
 
-private Prenotazione prenotazione(Aula aula, Docente docente, int giorno, int ora) {
-    FasciaOraria fascia = new FasciaOraria(
-            LocalDate.of(2027, 3, giorno),
-            LocalTime.of(ora, 30),
-            LocalTime.of(ora + 1, 30));
-    return new Prenotazione(aula, docente, TipoAttivita.LEZIONE,
-            "Analisi I", fascia, null);
-}
+    private Prenotazione prenotazione(Aula aula, Docente docente, int giorno, int ora) {
+        FasciaOraria fascia = new FasciaOraria(
+                LocalDate.of(2027, 3, giorno),
+                LocalTime.of(ora, 30),
+                LocalTime.of(ora + 1, 30));
+        return new Prenotazione(aula, docente, TipoAttivita.LEZIONE,
+                "Analisi I", fascia, null);
+    }
 
-@Test
-public void testAggiungiPrenotazioniSegnaModificato() {
-    Archivio archivio = new Archivio();
-    archivio.segnaSalvato();
+    @Test
+    public void testAggiungiPrenotazioniSegnaModificato() {
+        Archivio archivio = new Archivio();
+        archivio.segnaSalvato();
 
-    archivio.aggiungiPrenotazioni(
-            Collections.singletonList(prenotazione(aula1, docente, 1, 9)));
+        archivio.aggiungiPrenotazioni(
+                Collections.singletonList(prenotazione(aula1, docente, 1, 9)));
 
-    assertTrue(archivio.isModificato());
-}
+        assertTrue(archivio.isModificato());
+    }
 
-@Test
-public void testPrenotazioniConFiltra() {
-    Archivio archivio = new Archivio();
-    Prenotazione p1 = prenotazione(aula1, docente, 1, 9);
-    Prenotazione p2 = prenotazione(aula2, docente, 2, 9);
+    @Test
+    public void testPrenotazioniConFiltra() {
+        Archivio archivio = new Archivio();
+        Prenotazione p1 = prenotazione(aula1, docente, 1, 9);
+        Prenotazione p2 = prenotazione(aula2, docente, 2, 9);
 
-    archivio.aggiungiPrenotazioni(Arrays.asList(p1, p2));
+        archivio.aggiungiPrenotazioni(Arrays.asList(p1, p2));
 
-    assertEquals(Collections.singletonList(p2),
-            archivio.prenotazioniCon(p -> p.getAula() == aula2));
-}
+        assertEquals(Collections.singletonList(p2),
+                archivio.prenotazioniCon(p -> p.getAula() == aula2));
+    }
 
-@Test
-public void testRimuoviPrenotazioni() {
-    Archivio archivio = new Archivio();
-    Prenotazione p1 = prenotazione(aula1, docente, 1, 9);
-    Prenotazione p2 = prenotazione(aula2, docente, 2, 9);
+    @Test
+    public void testRimuoviPrenotazioni() {
+        Archivio archivio = new Archivio();
+        Prenotazione p1 = prenotazione(aula1, docente, 1, 9);
+        Prenotazione p2 = prenotazione(aula2, docente, 2, 9);
 
-    archivio.aggiungiPrenotazioni(Arrays.asList(p1, p2));
-    archivio.segnaSalvato();
+        archivio.aggiungiPrenotazioni(Arrays.asList(p1, p2));
+        archivio.segnaSalvato();
 
-    archivio.rimuoviPrenotazioni(Collections.singletonList(p1));
+        archivio.rimuoviPrenotazioni(Collections.singletonList(p1));
 
-    assertEquals(Collections.singletonList(p2), archivio.getPrenotazioni());
-    assertTrue(archivio.isModificato());
-}
+        assertEquals(Collections.singletonList(p2), archivio.getPrenotazioni());
+        assertTrue(archivio.isModificato());
+    }
 
-@Test
-public void testRimuoviAulaTogliePrenotazioni() {
-    Archivio archivio = new Archivio();
-    archivio.aggiungiAula(aula1);
-    archivio.aggiungiAula(aula2);
+    @Test
+    public void testRimuoviAulaTogliePrenotazioni() {
+        Archivio archivio = new Archivio();
+        archivio.aggiungiAula(aula1);
+        archivio.aggiungiAula(aula2);
 
-    Prenotazione p1 = prenotazione(aula1, docente, 1, 9);
-    Prenotazione p2 = prenotazione(aula2, docente, 2, 9);
+        Prenotazione p1 = prenotazione(aula1, docente, 1, 9);
+        Prenotazione p2 = prenotazione(aula2, docente, 2, 9);
 
-    archivio.aggiungiPrenotazioni(Arrays.asList(p1, p2));
-    archivio.segnaSalvato();
+        archivio.aggiungiPrenotazioni(Arrays.asList(p1, p2));
+        archivio.segnaSalvato();
 
-    archivio.rimuoviAula(aula1);
+        archivio.rimuoviAula(aula1);
 
-    assertFalse(archivio.getAule().contains(aula1));
-    assertEquals(Collections.singletonList(p2), archivio.getPrenotazioni());
-    assertTrue(archivio.isModificato());
-}
+        assertFalse(archivio.getAule().contains(aula1));
+        assertEquals(Collections.singletonList(p2), archivio.getPrenotazioni());
+        assertTrue(archivio.isModificato());
+    }
 
-@Test
-public void testRimuoviDocenteTogliePrenotazioni() {
-    Archivio archivio = new Archivio();
+    @Test
+    public void testRimuoviDocenteTogliePrenotazioni() {
+        Archivio archivio = new Archivio();
 
-    Docente docente2 = new Docente(
-            "anna.bianchi@unisa.it", "Anna", "Bianchi");
+        Docente docente2 = new Docente(
+                "anna.bianchi@unisa.it", "Anna", "Bianchi");
 
-    archivio.aggiungiDocente(docente);
-    archivio.aggiungiDocente(docente2);
+        archivio.aggiungiDocente(docente);
+        archivio.aggiungiDocente(docente2);
 
-    Prenotazione p1 = prenotazione(aula1, docente, 1, 9);
-    Prenotazione p2 = prenotazione(aula2, docente2, 2, 9);
+        Prenotazione p1 = prenotazione(aula1, docente, 1, 9);
+        Prenotazione p2 = prenotazione(aula2, docente2, 2, 9);
 
-    archivio.aggiungiPrenotazioni(Arrays.asList(p1, p2));
-    archivio.segnaSalvato();
+        archivio.aggiungiPrenotazioni(Arrays.asList(p1, p2));
+        archivio.segnaSalvato();
 
-    archivio.rimuoviDocente(docente);
+        archivio.rimuoviDocente(docente);
 
-    assertFalse(archivio.getDocenti().contains(docente));
-    assertEquals(Collections.singletonList(p2), archivio.getPrenotazioni());
-    assertTrue(archivio.isModificato());
-}
+        assertFalse(archivio.getDocenti().contains(docente));
+        assertEquals(Collections.singletonList(p2), archivio.getPrenotazioni());
+        assertTrue(archivio.isModificato());
+    }
 }

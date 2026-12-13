@@ -15,18 +15,18 @@ import javafx.scene.control.ButtonType;
 /**
  *
  * @author paolo
- * @brief Finestre di messaggio standard usate da tutti i controller (IU3.1, IU3.2). 
+ * @brief Finestre di messaggio standard usate da tutti i controller (IU3.1, IU3.2).
  */
 public class Dialoghi {
     /**
- * @brief Pulsante per salvare le modifiche prima di chiudere l'applicazione.
- */
+     * @brief Pulsante per salvare le modifiche prima di chiudere l'applicazione.
+     */
     public static final ButtonType SALVA = new ButtonType("Salva", ButtonBar.ButtonData.YES);
     /**
- * @brief Pulsante per chiudere l'applicazione senza salvare le modifiche.
- */
-public static final ButtonType NON_SALVARE = new ButtonType("Non salvare", ButtonBar.ButtonData.NO);
-    
+     * @brief Pulsante per chiudere l'applicazione senza salvare le modifiche.
+     */
+    public static final ButtonType NON_SALVARE = new ButtonType("Non salvare", ButtonBar.ButtonData.NO);
+
     private Dialoghi() {
     }
 
@@ -63,5 +63,5 @@ public static final ButtonType NON_SALVARE = new ButtonType("Non salvare", Butto
                 SALVA, NON_SALVARE, ButtonType.CANCEL));
         return alert.showAndWait();
     }
-    
+
 }

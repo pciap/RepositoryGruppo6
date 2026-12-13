@@ -77,14 +77,14 @@ public class OccupazioneController implements Aggiornabile {
         "#f8d7a8", "#cfe3f7", "#d4edda", "#f5c6cb", "#e2d5f1", "#fff3b0", "#c8ece9", "#f1d3c1"};
     private Aula aula;
     private Docente docente;
-/**
- * @brief Crea il controller della schermata di visualizzazione dell'occupazione settimanale.
- * @param ricerca servizio per recuperare l'occupazione di aule e docenti
- * @param gestorePrenotazioni servizio per modificare o cancellare le prenotazioni
- * @param gestoreDocenti servizio per l'elenco dei docenti
- * @param gestoreAule servizio per l'elenco delle aule
- * @param finestra controller della finestra principale per la navigazione
- */
+    /**
+     * @brief Crea il controller della schermata di visualizzazione dell'occupazione settimanale.
+     * @param ricerca servizio per recuperare l'occupazione di aule e docenti
+     * @param gestorePrenotazioni servizio per modificare o cancellare le prenotazioni
+     * @param gestoreDocenti servizio per l'elenco dei docenti
+     * @param gestoreAule servizio per l'elenco delle aule
+     * @param finestra controller della finestra principale per la navigazione
+     */
     public OccupazioneController(RicercaDisponibilita ricerca, GestorePrenotazioni gestorePrenotazioni,
             GestoreDocenti gestoreDocenti, GestoreAule gestoreAule, FinestraPrincipaleController finestra) {
         this.ricerca = ricerca;

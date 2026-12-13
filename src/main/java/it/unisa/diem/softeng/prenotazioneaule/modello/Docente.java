@@ -18,13 +18,13 @@ public class Docente  implements Serializable{
      * @brief Ordina i docenti per cognome e, a parità di cognome, per nome (FI2.4), senza distinguere maiuscole e minuscole.
      */
     private static final long serialVersionUID = 1L;
-/**
- * @brief Comparatore che ordina i docenti per cognome e, a parità di cognome, per nome.
- */
+    /**
+     * @brief Comparatore che ordina i docenti per cognome e, a parità di cognome, per nome.
+     */
     public static final Comparator<Docente> ORDINE_ALFABETICO
             = Comparator.comparing(Docente::getCognome, String.CASE_INSENSITIVE_ORDER)
                     .thenComparing(Docente::getNome, String.CASE_INSENSITIVE_ORDER);
-    
+
     private String email;
     private String nome;
     private String cognome;

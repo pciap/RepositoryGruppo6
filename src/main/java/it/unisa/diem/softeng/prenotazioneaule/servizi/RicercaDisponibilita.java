@@ -22,10 +22,10 @@ import java.util.Set;
 public class RicercaDisponibilita {
 
     private final Archivio archivio;
-/**
- * @brief Crea il servizio di ricerca disponibilità e occupazione associato all'archivio dato.
- * @param archivio l'archivio su cui effettuare le ricerche
- */
+    /**
+     * @brief Crea il servizio di ricerca disponibilità e occupazione associato all'archivio dato.
+     * @param archivio l'archivio su cui effettuare le ricerche
+     */
     public RicercaDisponibilita(Archivio archivio) {
         this.archivio = archivio;
     }

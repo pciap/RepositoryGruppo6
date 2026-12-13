@@ -42,7 +42,7 @@ public class RicercaDisponibilitaTest {
         archivio.aggiungiAula(p4);
     }
 
-// fascia del <giorno> marzo 2027 dalle <ora>:30 alle <ora+1>:30 (il 1° marzo 2027 è lunedì)
+    // fascia del <giorno> marzo 2027 dalle <ora>:30 alle <ora+1>:30 (il 1° marzo 2027 è lunedì)
     private FasciaOraria fascia(int giorno, int ora) {
         return new FasciaOraria(LocalDate.of(2027, 3, giorno), LocalTime.of(ora, 30), LocalTime.of(ora + 1, 30));
     }
@@ -122,7 +122,7 @@ public class RicercaDisponibilitaTest {
         assertEquals(Collections.singletonList(p3), libere.get(martedi));
     }
 
-/**
+    /**
      * @brief NF9: con 100 aule e 10.000 prenotazioni, due fasce ripetute per 20 settimane,
      * la ricerca delle aule libere risponde entro 1 secondo.
      */

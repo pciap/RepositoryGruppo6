@@ -30,10 +30,10 @@ import javafx.stage.Stage;
  * @brief Punto di avvio dell'App
  */
 public class App extends Application {
-/**
- * @brief Avvia l'applicazione JavaFX.
- * @param args argomenti da riga di comando
- */
+    /**
+     * @brief Avvia l'applicazione JavaFX.
+     * @param args argomenti da riga di comando
+     */
     public static void main(String[] args) {
 
         launch(args);
@@ -50,10 +50,10 @@ public class App extends Application {
             scena.getStylesheets().add(css.toExternalForm());
         }
     }
-/**
- * @brief Carica l'archivio e inizializza la finestra principale dell'applicazione.
- * @param finestra la finestra principale fornita da JavaFX
- */
+    /**
+     * @brief Carica l'archivio e inizializza la finestra principale dell'applicazione.
+     * @param finestra la finestra principale fornita da JavaFX
+     */
     @Override
     public void start(Stage finestra) throws Exception {
         // 1. persistenza e caricamento (FI4.2)

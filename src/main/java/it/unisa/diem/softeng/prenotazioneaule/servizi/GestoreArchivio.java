@@ -19,12 +19,12 @@ public class GestoreArchivio {
     private Archivio archivio;
     private LocalDateTime ultimoSalvataggio;
     private boolean partitoDaIniziale;
-/**
- * @brief Crea il gestore dell'archivio con i supporti di persistenza e l'orologio indicati.
- * @param file supporto di salvataggio e caricamento su file
- * @param iniziale sorgente dell'archivio iniziale usato al primo avvio
- * @param orologio orologio usato per registrare l'ora dell'ultimo salvataggio
- */
+    /**
+     * @brief Crea il gestore dell'archivio con i supporti di persistenza e l'orologio indicati.
+     * @param file supporto di salvataggio e caricamento su file
+     * @param iniziale sorgente dell'archivio iniziale usato al primo avvio
+     * @param orologio orologio usato per registrare l'ora dell'ultimo salvataggio
+     */
     public GestoreArchivio(ArchivioPersistente file, FonteArchivio iniziale, Clock orologio) {
         this.file = file;
         this.iniziale = iniziale;
@@ -34,7 +34,7 @@ public class GestoreArchivio {
     /** @brief Carica dal file se esiste, altrimenti dall'archivio iniziale (FI4.2, NF11). */
     public Archivio carica() throws IOException {
         if(file.esiste()){
-        
+
             archivio = file.carica();
             partitoDaIniziale = false;
         }else{
@@ -51,7 +51,7 @@ public class GestoreArchivio {
 
     /** @brief Salva subito l'archivio sul file: pulsante Salva (FI4.1). */
     public void salva() throws IOException {
-       
+
         file.salva(archivio);
         archivio.segnaSalvato();
         this.ultimoSalvataggio = LocalDateTime.now(orologio);

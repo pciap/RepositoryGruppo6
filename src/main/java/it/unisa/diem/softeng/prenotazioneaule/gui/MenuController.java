@@ -18,10 +18,10 @@ import javafx.fxml.Initializable;
 public class MenuController implements Initializable {
 
     private final FinestraPrincipaleController finestra;
-/**
- * @brief Crea il controller del menu principale.
- * @param finestra controller della finestra principale per aprire le schermate
- */
+    /**
+     * @brief Crea il controller del menu principale.
+     * @param finestra controller della finestra principale per aprire le schermate
+     */
     public MenuController(FinestraPrincipaleController finestra) {
         this.finestra = finestra;
     }

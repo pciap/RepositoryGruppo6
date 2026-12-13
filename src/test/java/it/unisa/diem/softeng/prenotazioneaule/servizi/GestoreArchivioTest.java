@@ -20,13 +20,13 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author paolo
  */
 public class GestoreArchivioTest {
-    
+
     private final Clock orologio=
     Clock.fixed(Instant.parse("2027-03-01T08:00:00Z"),
     ZoneId.of("Europe/Rome"));
-    
+
     private static class FileFinto implements ArchivioPersistente{
-    
+
         boolean esiste;
         Archivio contenuto = new Archivio();
         int salvataggi;
@@ -41,29 +41,29 @@ public class GestoreArchivioTest {
             contenuto = archivio;
             salvataggi++;
             esiste = true;
-        
+
         }
 
         @Override
         public Archivio carica() throws IOException {
-           return contenuto;
+            return contenuto;
         }
-    
+
     }
-    
+
     private static class FonteFinta implements FonteArchivio{
-        
+
         Archivio contenuto = new Archivio();
-        
+
         @Override
         public Archivio carica() throws IOException{
-        
+
             return contenuto;
-        
+
         }
-    
+
     }
-    
+
     @Test
     public void testCaricaDallInizialeSeIlFileManca() throws IOException{
         FonteFinta iniziale  = new FonteFinta();
@@ -72,12 +72,12 @@ public class GestoreArchivioTest {
         Archivio caricato = ga.carica();
         assertSame(iniziale.contenuto, caricato);
         assertTrue(ga.isPartitoDaIniziale());
-        
+
     }
-    
+
     @Test
     public void testCaricaDalFileSeEsiste() throws IOException{
-    
+
         FonteFinta iniziale = new FonteFinta();
         FileFinto ff = new FileFinto();
         ff.esiste = true;
@@ -85,12 +85,12 @@ public class GestoreArchivioTest {
         Archivio caricato = ga.carica();
         assertSame(ff.contenuto, caricato);
         assertFalse(ga.isPartitoDaIniziale());
-        
+
     }
-    
+
     @Test
     public void testSalvatoSoloSeModificato()throws IOException{
-    
+
         FileFinto ff = new FileFinto();
         ff.esiste = true;
         GestoreArchivio ga = new GestoreArchivio(ff, new FonteFinta(), orologio);
@@ -102,30 +102,30 @@ public class GestoreArchivioTest {
         assertEquals(1, ff.salvataggi);
         assertFalse(ga.haModificheNonSalvate());
         assertEquals(LocalDateTime.of(2027, 3, 1, 9, 0), ga.getUltimoSalvataggio().get());
-   
-    
+
+
     }
-    
-    @Test
-    public void testStatoInizialeSenzaSalvataggi() throws IOException {
-        
-        GestoreArchivio ga = new GestoreArchivio(new FileFinto(), new FonteFinta(), orologio);
-        assertFalse(ga.haModificheNonSalvate());           
-        ga.carica();
-        assertFalse(ga.getUltimoSalvataggio().isPresent()); 
-}
 
     @Test
-    
+    public void testStatoInizialeSenzaSalvataggi() throws IOException {
+
+        GestoreArchivio ga = new GestoreArchivio(new FileFinto(), new FonteFinta(), orologio);
+        assertFalse(ga.haModificheNonSalvate());
+        ga.carica();
+        assertFalse(ga.getUltimoSalvataggio().isPresent());
+    }
+
+    @Test
+
         public void testSalvaScriveAncheSenzaModifiche() throws IOException {
-        FileFinto ff = new FileFinto();                    
+        FileFinto ff = new FileFinto();
         GestoreArchivio ga = new GestoreArchivio(ff, new FonteFinta(), orologio);
-        ga.carica();                                        
-        ga.salva();                                         
+        ga.carica();
+        ga.salva();
         assertEquals(1, ff.salvataggi);
-        assertTrue(ff.esiste);                              
-}
-    
-    
-    
+        assertTrue(ff.esiste);
+    }
+
+
+
 }

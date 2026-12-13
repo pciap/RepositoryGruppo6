@@ -16,7 +16,7 @@ final class Controlli {
 
     /**
      * @brief controlla che un campo sia sempre inserito
-    *
+     *
      */
     static String richiediTesto(String valore, String campo) {
         if (valore == null || valore.trim().isEmpty()) {

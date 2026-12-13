@@ -7,9 +7,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @brief Suite di unit test per la classe {@link Docente}.
- * 
- * Verifica la corretta inizializzazione, la validazione dei dati in ingresso 
- * (e-mail istituzionale @unisa.it, nome e cognome), la gestione delle eccezioni 
+ *
+ * Verifica la corretta inizializzazione, la validazione dei dati in ingresso
+ * (e-mail istituzionale @unisa.it, nome e cognome), la gestione delle eccezioni
  * nei metodi setter, la formattazione del nome completo e il comparatore alfabetico.
  */
 public class DocenteTest {
@@ -103,7 +103,7 @@ public class DocenteTest {
     }
 
     /**
-     * @brief Verifica che il tentativo di impostare un'e-mail non valida sollevi eccezione 
+     * @brief Verifica che il tentativo di impostare un'e-mail non valida sollevi eccezione
      *        mantenendo inalterato il valore precedente (FI2.2).
      */
     @Test

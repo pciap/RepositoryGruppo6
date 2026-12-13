@@ -40,11 +40,11 @@ public class DocentiController implements Aggiornabile {
     private final GestoreDocenti gestoreDocenti;
     private final FinestraPrincipaleController finestra;
     private final ObservableList<Docente> docenti = FXCollections.observableArrayList();
-/**
- * @brief Crea il controller della schermata di gestione docenti.
- * @param gestoreDocenti servizio per le operazioni sui docenti
- * @param finestra controller della finestra principale per la navigazione
- */
+    /**
+     * @brief Crea il controller della schermata di gestione docenti.
+     * @param gestoreDocenti servizio per le operazioni sui docenti
+     * @param finestra controller della finestra principale per la navigazione
+     */
     public DocentiController(GestoreDocenti gestoreDocenti, FinestraPrincipaleController finestra) {
         this.gestoreDocenti = gestoreDocenti;
         this.finestra = finestra;

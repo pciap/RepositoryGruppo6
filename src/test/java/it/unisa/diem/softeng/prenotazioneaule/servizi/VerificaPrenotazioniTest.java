@@ -34,7 +34,7 @@ public class VerificaPrenotazioniTest {
     private final Docente rossi = new Docente("mario.rossi@unisa.it", "Mario", "Rossi");
     private final Docente bianchi = new Docente("anna.bianchi@unisa.it", "Anna", "Bianchi");
 
-// prenotazione il giorno <giorno> di marzo 2027, dalle <ora>:30 alle <ora+1>:30
+    // prenotazione il giorno <giorno> di marzo 2027, dalle <ora>:30 alle <ora+1>:30
     private Prenotazione prenotazione(Aula aula, Docente docente, int giorno, int ora) {
         FasciaOraria fascia = new FasciaOraria(LocalDate.of(2027, 3, giorno),
                 LocalTime.of(ora, 30), LocalTime.of(ora + 1, 30));
